@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class ArmaRotation : MonoBehaviour
 {
+    [SerializeField] private Transform player;
+    [SerializeField] private float offset;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -12,12 +15,29 @@ public class ArmaRotation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Vector3 mousePos = Input.mousePosition;
-        mousePos.z = Mathf.Abs(Camera.main.transform.position.z - transform.position.z);
-        mousePos = Camera.main.ScreenToWorldPoint(mousePos);
-        Vector2 direction = mousePos - transform.position;
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        HandleAiming();
+    }
 
-        transform.rotation = Quaternion.Euler(0, 0, angle - 90f);
+    private void HandleAiming()
+    {
+        var dir = Input.mousePosition - Camera.main.WorldToScreenPoint(player.position);
+        var angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+        transform.eulerAngles = new Vector3(0, 0, angle);
+
+        Vector3 playerToMouseDir = Camera.main.ScreenToWorldPoint(Input.mousePosition) - player.position;
+        playerToMouseDir.z = 0f;
+        transform.position = player.position + (playerToMouseDir.normalized * offset);
+
+        Vector3 localScale = Vector3.one;
+        if (angle > 90f || angle < -90f)
+        {
+            localScale.y = -1f;
+        }
+        else
+        {
+            localScale.y = 1f;
+        }
+
+        transform.localScale = localScale;
     }
 }
