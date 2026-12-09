@@ -6,11 +6,11 @@ public class ObjectPoolManager : MonoBehaviour
 {
     [Header("Player Bullets")]
     public static ObjectPoolManager Instance;
-    private ObjectPool<GameObject> playerBullets;
+    public ObjectPool<GameObject> playerBullets;
     public GameObject playerBulletPrefab;
 
     [Header("Enemy Bullets")]
-    private ObjectPool<GameObject> enemyBullet;
+    public ObjectPool<GameObject> enemyBullet;
     public GameObject enemyBulletPrefab;
 
     public Dictionary<string, ObjectPool<GameObject>> bulletPools;
