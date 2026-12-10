@@ -4,6 +4,7 @@ using UnityEngine;
 public class ArmaRotation : MonoBehaviour
 {
     [SerializeField] private Transform player;
+    [SerializeField] private Transform arma;
     [SerializeField] private float offset;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -29,13 +30,16 @@ public class ArmaRotation : MonoBehaviour
         transform.position = player.position + (playerToMouseDir.normalized * offset);
 
         Vector3 localScale = Vector3.one;
+
         if (angle > 90f || angle < -90f)
         {
             localScale.y = -1f;
+            arma.position = new Vector3(arma.position.x, 0, arma.position.z);
         }
         else
         {
             localScale.y = 1f;
+            arma.position = new Vector3(arma.position.x, -0.5f, arma.position.z);
         }
 
         transform.localScale = localScale;

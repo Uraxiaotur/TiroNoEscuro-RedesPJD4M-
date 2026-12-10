@@ -11,10 +11,12 @@ public class BulletPhysics : MonoBehaviour
 
     Rigidbody2D rb => GetComponent<Rigidbody2D>();
     Collider2D coll => GetComponent<Collider2D>();
+    SpriteRenderer sr => GetComponent<SpriteRenderer>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        sr.enabled = true;
         coll.enabled = true;
         rb.bodyType = RigidbodyType2D.Kinematic;
         DisableTimer(lifetime);
@@ -39,19 +41,19 @@ public class BulletPhysics : MonoBehaviour
     {
         if (collision.CompareTag("Enemy"))
         {
+            sr.enabled = false;
             hitEffect.Play();
             coll.enabled = false; 
             rb.bodyType = RigidbodyType2D.Static;
-            gameObject.SetActive(false);
             StartCoroutine(DisableTimer(0.3f));
             //Ativar evento de dano no inimigo
         }
         else if (collision.CompareTag("Parede"))
         {
+            sr.enabled = false;
             hitEffect.Play();
             coll.enabled = false;
             rb.bodyType = RigidbodyType2D.Static;
-            gameObject.SetActive(false);
             StartCoroutine(DisableTimer(0.3f));
             //Ativar evento de bala sumindo na parede
         }
