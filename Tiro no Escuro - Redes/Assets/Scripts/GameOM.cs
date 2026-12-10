@@ -1,0 +1,35 @@
+using System;
+using UnityEngine;
+
+public class GameOM
+{
+    public static event Action OnDamaged;
+    public static void TakeDamage()
+    {
+        OnDamaged?.Invoke();
+    }
+
+    public static event Action<string> OnDeath;
+    public static void PlayerDeath(string player)
+    {
+        OnDeath?.Invoke(player);
+    }
+
+    public static event Action<Vector3, Vector3> OnBulletFired;
+    public static void SendBulletFired(Vector3 direction, Vector3 position)
+    {
+        OnBulletFired?.Invoke(direction, position);
+    }
+
+    public static event Action<Vector3> OnGunCollected;
+    public static void CollectGun(Vector3 gunPosition)
+    {
+        OnGunCollected?.Invoke(gunPosition);
+    }
+
+    public static event Action OnGameStarted;
+    public static void StartGame()
+    {
+        OnGameStarted?.Invoke();
+    }
+}

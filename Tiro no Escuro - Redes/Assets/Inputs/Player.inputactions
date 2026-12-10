@@ -3,7 +3,7 @@
     "name": "Player",
     "maps": [
         {
-            "name": "New action map",
+            "name": "Player",
             "id": "9ca28ade-efa6-449a-a816-68c041cc2dcd",
             "actions": [
                 {
