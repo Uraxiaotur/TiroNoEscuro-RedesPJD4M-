@@ -1,10 +1,16 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
+using System.Collections.Generic;
+using System.Net.Sockets;
+using System.Net;
+using System.Text;
+using System.Threading;
+using System.Globalization;
 
 public class PlayerController : MonoBehaviour
 {
+
+    //Movimentação
     private Rigidbody2D rb => GetComponent<Rigidbody2D>();
     [SerializeField] private float speed = 5f;
     private Vector2 direction;
@@ -14,6 +20,7 @@ public class PlayerController : MonoBehaviour
     {
 
     }
+
 
     // Update is called once per frame
     void Update()

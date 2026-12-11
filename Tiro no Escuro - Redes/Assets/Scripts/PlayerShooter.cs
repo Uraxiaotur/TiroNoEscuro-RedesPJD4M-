@@ -3,13 +3,14 @@ using UnityEngine.InputSystem;
 
 public class PlayerShooter : MonoBehaviour
 {
-    [SerializeField] private GameObject arma;
+    [SerializeField] public GameObject arma;
     [SerializeField] private Transform[] firePoints;
-    [SerializeField] private GunTypes currentGun; 
+    [SerializeField] public GunTypes currentGun; 
     [SerializeField] public float fireRate = 0.5f;
 
     private float nextFireTime = 0f;
     private bool shooting;
+    private bool collectingGun;
     private Vector3 mousePos;
 
     void Start()
@@ -37,6 +38,18 @@ public class PlayerShooter : MonoBehaviour
         }
     }
 
+    public void ChangeGun(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            collectingGun = true;
+        }
+        else if(context.canceled)
+        {
+            collectingGun = false;
+        }
+    }
+
     public void MudarArma(InputAction.CallbackContext context)
     {
         if (context.performed)
@@ -45,7 +58,7 @@ public class PlayerShooter : MonoBehaviour
         }
     }
 
-    void Shoot()
+    public void Shoot()
     {
         if (nextFireTime <= 0f && shooting)
         {
@@ -60,6 +73,8 @@ public class PlayerShooter : MonoBehaviour
 
                 bullet.SetActive(true);
                 nextFireTime = fireRate;
+
+                GameOM.SendBulletFired(bullet.transform.position, bullet.transform.rotation.z, firePoints[0].right);
             }
             else if (currentGun.gunName == "Espingarda")
             {
@@ -77,13 +92,14 @@ public class PlayerShooter : MonoBehaviour
 
                     bullet.SetActive(true);
                     nextFireTime = fireRate;
+                    GameOM.SendBulletFired(bullet.transform.position, bullet.transform.rotation.z, firePoints[gunSpread].right);
                 }
             }
             else if (currentGun.gunName == "Metralhadora")
             {
                 GameObject bullet = ObjectPoolManager.Instance.playerBullets.Get();
 
-                int gunSpread = Random.Range(0, firePoints.Length + 1);
+                int gunSpread = Random.Range(0, firePoints.Length);
 
                 bullet.transform.rotation = firePoints[gunSpread].rotation;
                 bullet.transform.position = firePoints[gunSpread].position;
@@ -92,6 +108,7 @@ public class PlayerShooter : MonoBehaviour
 
                 bullet.SetActive(true);
                 nextFireTime = fireRate;
+                GameOM.SendBulletFired(bullet.transform.position, bullet.transform.rotation.z, firePoints[gunSpread].right);
             }
         }
     }
@@ -102,5 +119,15 @@ public class PlayerShooter : MonoBehaviour
         armaSr.sprite = currentGun.gunSprite;
 
         fireRate = currentGun.gunFireRate;
+    }
+
+    private void OnTriggerEnter2D(Collider2D coll)
+    {
+        if (coll.CompareTag("Arma") && collectingGun)
+        {
+            currentGun = coll.GetComponent<GunTypes>();
+
+            GameOM.CollectGun(coll.transform.position);
+        }
     }
 }

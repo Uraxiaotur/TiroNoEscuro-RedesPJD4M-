@@ -15,10 +15,10 @@ public class GameOM
         OnDeath?.Invoke(player);
     }
 
-    public static event Action<Vector3, Vector3> OnBulletFired;
-    public static void SendBulletFired(Vector3 direction, Vector3 position)
+    public static event Action<Vector3, float, Vector3> OnBulletFired;
+    public static void SendBulletFired(Vector3 position, float rotation, Vector3 direction)
     {
-        OnBulletFired?.Invoke(direction, position);
+        OnBulletFired?.Invoke(position, rotation, direction);
     }
 
     public static event Action<Vector3> OnGunCollected;
