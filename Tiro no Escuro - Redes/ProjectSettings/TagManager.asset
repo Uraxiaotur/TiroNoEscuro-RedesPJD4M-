@@ -6,6 +6,9 @@ TagManager:
   tags:
   - Parede
   - Enemy
+  - EnemyBullet
+  - Arma
+  - Client
   layers:
   - Default
   - TransparentFX

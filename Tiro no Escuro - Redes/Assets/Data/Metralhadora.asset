@@ -15,3 +15,4 @@ MonoBehaviour:
   gunSprite: {fileID: -5617291594188714368, guid: a5095184977221a41b1a11ba64dc3f06, type: 3}
   gunFireRate: 0.25
   gunName: Metralhadora
+  gunID: 1

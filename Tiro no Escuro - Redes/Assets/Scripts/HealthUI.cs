@@ -1,0 +1,27 @@
+using System;
+using UnityEngine;
+
+public class HealthUI : MonoBehaviour
+{
+    public GameObject[] healthIcons;
+
+    private void OnEnable()
+    {
+        GameOM.OnDamaged += ChangeHealth;
+    }
+
+    void ChangeHealth(int health)
+    {
+        for (int i = 0; i < healthIcons.Length; i++)
+        {
+            if  (i < health)
+            {
+                healthIcons[i].SetActive(true);
+            }
+            else
+            {
+                healthIcons[i].SetActive(false);
+            }
+        }
+    }
+}

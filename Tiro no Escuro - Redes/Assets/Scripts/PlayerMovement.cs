@@ -1,18 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections.Generic;
-using System.Net.Sockets;
-using System.Net;
-using System.Text;
-using System.Threading;
-using System.Globalization;
 
 public class PlayerController : MonoBehaviour
 {
-
     //Movimentação
     private Rigidbody2D rb => GetComponent<Rigidbody2D>();
-    [SerializeField] private float speed = 5f;
+    public float speed = 3f;
     private Vector2 direction;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -20,8 +13,7 @@ public class PlayerController : MonoBehaviour
     {
 
     }
-
-
+    
     // Update is called once per frame
     void Update()
     {

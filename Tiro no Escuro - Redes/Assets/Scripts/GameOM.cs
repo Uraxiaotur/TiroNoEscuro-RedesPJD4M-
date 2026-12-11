@@ -3,10 +3,10 @@ using UnityEngine;
 
 public class GameOM
 {
-    public static event Action OnDamaged;
-    public static void TakeDamage()
+    public static event Action<int> OnDamaged;
+    public static void TakeDamage(int health)
     {
-        OnDamaged?.Invoke();
+        OnDamaged?.Invoke(health);
     }
 
     public static event Action<string> OnDeath;
@@ -21,10 +21,10 @@ public class GameOM
         OnBulletFired?.Invoke(position, rotation, direction);
     }
 
-    public static event Action<Vector3> OnGunCollected;
-    public static void CollectGun(Vector3 gunPosition)
+    public static event Action<Vector3, int> OnGunCollected;
+    public static void CollectGun(Vector3 gunPosition, int gunID)
     {
-        OnGunCollected?.Invoke(gunPosition);
+        OnGunCollected?.Invoke(gunPosition, gunID);
     }
 
     public static event Action OnGameStarted;

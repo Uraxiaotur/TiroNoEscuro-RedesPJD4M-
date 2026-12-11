@@ -127,7 +127,7 @@ public class PlayerShooter : MonoBehaviour
         {
             currentGun = coll.GetComponent<GunTypes>();
 
-            GameOM.CollectGun(coll.transform.position);
+            GameOM.CollectGun(coll.transform.position, currentGun.gunID);
         }
     }
 }

@@ -11,27 +11,33 @@ public class PlayerClient : MonoBehaviour
     UdpClient client;
     Thread receiveThread;
     IPEndPoint serverEP;
-    int myId = -1;
+    public int myId = -1;
 
     [Header ("Informações Player Local")]
     public GameObject localPlayer;
     public PlayerShooter pS;
-    public PlayerHealth pH;
-
-
-    [Header("Informações Player Remoto")]
+    
+    [Header ("Informações Player Remoto")]
     public GameObject remotePlayer;
     public GameObject remoteGun;
+    public Sprite[] gunSprites;
 
-
+    [Header("Armas pelo mapa")] 
+    public Sprite[] armasSprites;
+    public GameObject[] armas;
+    
     void OnEnable()
     {
         GameOM.OnBulletFired += SendBulletMessage;
+        GameOM.OnGunCollected += ChangeRemoteGun;
+        GameOM.OnDeath += SendDeathMessage;
     }
 
     void OnDisable()
     {
-
+        GameOM.OnBulletFired -= SendBulletMessage;
+        GameOM.OnGunCollected -= ChangeRemoteGun;
+        GameOM.OnDeath -= SendDeathMessage;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -43,12 +49,18 @@ public class PlayerClient : MonoBehaviour
         receiveThread = new Thread(ReceiveData);
         receiveThread.Start();
         client.Send(Encoding.UTF8.GetBytes("HELLO"), 5);
+        
+        armas = GameObject.FindGameObjectsWithTag("Arma");
     }
 
     // Update is called once per frame
     void Update()
     {
-
+        //Posição do player remoto e da rotação da arma dele
+        string msg = "POS:" + myId + ";" + localPlayer.transform.position.x.ToString("F2", CultureInfo.InvariantCulture) 
+                     + ";" + localPlayer.transform.position.y.ToString("F2", CultureInfo.InvariantCulture) + ";" 
+                     + remoteGun.transform.rotation.z.ToString("F2", CultureInfo.InvariantCulture);
+        client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
     }
 
     void ReceiveData()
@@ -65,7 +77,8 @@ public class PlayerClient : MonoBehaviour
                 myId = int.Parse(msg.Substring(7));
                 Debug.Log("[Cliente] Meu ID = " + myId);
             }
-            else if (msg.StartsWith("POS:"))
+            
+            if (msg.StartsWith("POS:"))
             {
                 string[] parts = msg.Substring(4).Split(';');
                 if (parts.Length == 3)
@@ -83,14 +96,81 @@ public class PlayerClient : MonoBehaviour
                     }
                 }
             }
+            
+            if (msg.StartsWith("RGUN:"))
+            {
+                string[] parts = msg.Substring(4).Split(';');
+                
+                float x = float.Parse(parts[0], CultureInfo.InvariantCulture);
+                float y = float.Parse(parts[1], CultureInfo.InvariantCulture);
+                
+                foreach (GameObject arma in armas)
+                {
+                    if (arma.transform.position == new Vector3(x, y, -1))
+                    {
+                        arma.SetActive(false);
+                    }
+                }
+                
+                remoteGun.GetComponent<SpriteRenderer>().sprite = armasSprites[int.Parse(parts[2])];
+            }
+            
+            if (msg.StartsWith("DEAD:"))
+            {
+                string[] parts = msg.Substring(4).Split(';');
+                
+                Debug.Log($"Player {parts[0]} died, restarting match");
+                //Adicionar gameManager para reiniciar a partida
+            }
+
+            if (msg.StartsWith("BPOS:"))
+            {
+                string[] parts = msg.Substring(4).Split(';');
+
+                int id = int.Parse(parts[0]);
+                if (id != myId)
+                {
+                    float x = float.Parse(parts[1], CultureInfo.InvariantCulture);
+                    float y = float.Parse(parts[2], CultureInfo.InvariantCulture);
+                    float z = float.Parse(parts[3], CultureInfo.InvariantCulture);
+                    
+                    float dirX = float.Parse(parts[4], CultureInfo.InvariantCulture);
+                    float dirY = float.Parse(parts[5], CultureInfo.InvariantCulture);
+
+                    GameObject bullet = ObjectPoolManager.Instance.enemyBullet.Get();
+                    bullet.transform.position = new Vector3(x, y, -2);
+                    bullet.transform.rotation = Quaternion.Euler(0, 0, z);
+                    
+                    BulletPhysics bulletPhysics = bullet.GetComponent<BulletPhysics>();
+                    bulletPhysics.SetDirection(new Vector2(dirX, dirY));
+                    
+                    bullet.SetActive(true);
+                }
+                
+            }
         }
     }
 
-    void SendBulletMessage(Vector3 position, Quaternion rotation, Vector3 direction)
+    void SendBulletMessage(Vector3 position, float rotation, Vector3 direction)
     {
-        string msg = "BPOS:" + position.x.ToString("F2", CultureInfo.InvariantCulture) + ";" + position.y.ToString("F2", CultureInfo.InvariantCulture) +
+        string msg = "BPOS:" + myId + ";" + position.x.ToString("F2", CultureInfo.InvariantCulture) + ";" + position.y.ToString("F2", CultureInfo.InvariantCulture) +
             ";" + rotation.ToString("F2", CultureInfo.InvariantCulture)
             + ";" + direction.x.ToString("F2", CultureInfo.InvariantCulture) + ";" + direction.y.ToString("F2", CultureInfo.InvariantCulture);
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
+    }
+
+    void ChangeRemoteGun(Vector3 position, int gunID)
+    {
+        string msg = "RGUN:" + position.x.ToString("F2", CultureInfo.InvariantCulture) + ";" +
+                     position.y.ToString("F2", CultureInfo.InvariantCulture) + ";" +
+                     gunID.ToString("F2", CultureInfo.InvariantCulture);
+        client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
+    }
+
+    void SendDeathMessage(string playerID)
+    {
+        string msg = "DEAD:" + playerID;
+        client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
+        //Adicionar GameManager para reiniciar a partida
     }
 }
