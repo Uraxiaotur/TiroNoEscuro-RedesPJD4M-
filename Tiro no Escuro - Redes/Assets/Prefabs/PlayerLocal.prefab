@@ -5359,7 +5359,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 8554691571425940271}
         m_TargetAssemblyTypeName: PlayerShooter, Assembly-CSharp
-        m_MethodName: MudarArma
+        m_MethodName: ChangeGun
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

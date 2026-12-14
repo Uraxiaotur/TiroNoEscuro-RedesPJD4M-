@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,6 +10,7 @@ public class PlayerShooter : MonoBehaviour
     [SerializeField] public float fireRate = 0.5f;
 
     private float nextFireTime = 0f;
+    private GunTypes oldGun;
     private bool shooting;
     private bool collectingGun;
     private Vector3 mousePos;
@@ -40,21 +42,13 @@ public class PlayerShooter : MonoBehaviour
 
     public void ChangeGun(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.started)
         {
             collectingGun = true;
         }
         else if(context.canceled)
         {
             collectingGun = false;
-        }
-    }
-
-    public void MudarArma(InputAction.CallbackContext context)
-    {
-        if (context.performed)
-        {
-            ChangeGunStats();
         }
     }
 
@@ -121,13 +115,24 @@ public class PlayerShooter : MonoBehaviour
         fireRate = currentGun.gunFireRate;
     }
 
-    private void OnTriggerEnter2D(Collider2D coll)
+    private IEnumerator ChangeOldGun(GameObject groundGun)
+    {
+        oldGun = currentGun;
+        yield return new WaitForSeconds(0.05f);
+        currentGun = groundGun.GetComponent<GunCollectable>().gunType;
+        yield return new WaitForSeconds(0.1f);
+
+        groundGun.GetComponent<GunCollectable>().GunPickedUp(oldGun);
+    }
+
+    private void OnTriggerStay2D(Collider2D coll)
     {
         if (coll.CompareTag("Arma") && collectingGun)
         {
-            currentGun = coll.GetComponent<GunTypes>();
+            StartCoroutine(ChangeOldGun(coll.gameObject));
 
             GameOM.CollectGun(coll.transform.position, currentGun.gunID);
+            ChangeGunStats();
         }
     }
 }

@@ -25,6 +25,7 @@ public class PlayerClient : MonoBehaviour
     [Header("Armas pelo mapa")] 
     public Sprite[] armasSprites;
     public GameObject[] armas;
+    public GunTypes[] gunTypes;
     
     void OnEnable()
     {
@@ -108,7 +109,7 @@ public class PlayerClient : MonoBehaviour
                 {
                     if (arma.transform.position == new Vector3(x, y, -1))
                     {
-                        arma.SetActive(false);
+                        arma.GetComponent<GunCollectable>().gunType = gunTypes[int.Parse(parts[2])];
                     }
                 }
                 
@@ -159,7 +160,7 @@ public class PlayerClient : MonoBehaviour
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
     }
 
-    void ChangeRemoteGun(Vector3 position, int gunID)
+    void ChangeRemoteGun(Vector3 position, int gunID) //Muda a arma do jogador na tela do outro
     {
         string msg = "RGUN:" + position.x.ToString("F2", CultureInfo.InvariantCulture) + ";" +
                      position.y.ToString("F2", CultureInfo.InvariantCulture) + ";" +
