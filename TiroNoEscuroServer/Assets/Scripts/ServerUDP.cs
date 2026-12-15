@@ -24,6 +24,23 @@ public class UdpServer : MonoBehaviour
         Debug.Log("Servidor iniciado na porta 5001");
     }
 
+    void Update()
+    {
+        if (idList.Count >= 2)
+        {
+            string broadcast = $"START";
+            Debug.Log(broadcast);
+            byte[] bdata = Encoding.UTF8.GetBytes(broadcast);
+            
+            foreach (var kvp in clientIds)
+            {
+                var part = kvp.Key.Split(':');
+                IPEndPoint ep = new IPEndPoint(IPAddress.Parse(part[0]), int.Parse(part[1]));
+                server.Send(bdata, bdata.Length, ep);
+            }
+        }
+    }
+
     void ReceiveData()
     {
         while (true)
@@ -37,11 +54,6 @@ public class UdpServer : MonoBehaviour
                 clientIds[key] = nextId++; //Pegar o id e verificar se ele já tá na lista
                 string assignMsg = "ASSIGN:" + clientIds[key];
                 server.Send(Encoding.UTF8.GetBytes(assignMsg), assignMsg.Length, anyEP);
-
-                if (idList.Contains(clientIds["1"]))
-                {
-                    server.Send(Encoding.UTF8.GetBytes("START"), assignMsg.Length, anyEP);
-                }
             }
 
             int id = clientIds[key];
