@@ -17,6 +17,7 @@ public class PlayerClient : MonoBehaviour
 
     [Header ("Informações Player Local")]
     public GameObject localPlayer;
+    public GameObject localGun;
     public PlayerShooter pS;
     
     [Header ("Informações Player Remoto")]
@@ -28,9 +29,6 @@ public class PlayerClient : MonoBehaviour
     public Sprite[] armasSprites;
     public GameObject[] armas;
     public GunTypes[] gunTypes;
-
-    [Header("UI")] 
-    public GameObject esperandoText;
     
     //Estatisticas remotePlayer
     private float rX;
@@ -81,9 +79,9 @@ public class PlayerClient : MonoBehaviour
     void Update()
     {
         //Posição do player remoto e da rotação da arma dele
-        string msg = "POS:" + myId + ";" + localPlayer.transform.position.x.ToString("F2", CultureInfo.InvariantCulture) 
+        string msg = "POS:" + localPlayer.transform.position.x.ToString("F2", CultureInfo.InvariantCulture) 
                      + ";" + localPlayer.transform.position.y.ToString("F2", CultureInfo.InvariantCulture) + ";" 
-                     + remoteGun.transform.rotation.z.ToString("F2", CultureInfo.InvariantCulture);
+                     + localGun.transform.rotation.z.ToString("F2", CultureInfo.InvariantCulture);
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
         
         remotePlayer.transform.position = Vector3.Lerp(remotePlayer.transform.position, new Vector3(rX, rY, -2), Time.deltaTime * 10f);
@@ -184,7 +182,6 @@ public class PlayerClient : MonoBehaviour
             if (msg.StartsWith("START"))
             {
                 GameOM.StartGame();
-                esperandoText.SetActive(false);
                 
                 if (myId == 0)
                 {
