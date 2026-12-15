@@ -26,7 +26,7 @@ public class UdpServer : MonoBehaviour
 
     void Update()
     {
-        if (idList.Count == 2)
+        if (nextId == 2)
         {
             string broadcast = "START";
             Debug.Log(broadcast);

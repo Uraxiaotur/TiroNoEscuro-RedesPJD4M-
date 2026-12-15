@@ -81,7 +81,7 @@ public class PlayerClient : MonoBehaviour
         //Posição do player remoto e da rotação da arma dele
         string msg = "POS:" + localPlayer.transform.position.x.ToString("F2", CultureInfo.InvariantCulture) 
                      + ";" + localPlayer.transform.position.y.ToString("F2", CultureInfo.InvariantCulture) + ";" 
-                     + localGun.transform.rotation.z.ToString("F2", CultureInfo.InvariantCulture);
+                     + localGun.transform.rotation.z.ToString("F4", CultureInfo.InvariantCulture);
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
         
         remotePlayer.transform.position = Vector3.Lerp(remotePlayer.transform.position, new Vector3(rX, rY, -2), Time.deltaTime * 10f);
