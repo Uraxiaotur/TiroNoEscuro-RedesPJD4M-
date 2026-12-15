@@ -13,7 +13,7 @@ public class UdpServer : MonoBehaviour
     Thread receiveThread;
     Dictionary<string, int> clientIds = new Dictionary<string, int>();
     int nextId = 0;
-    public List<int> idList = new List<int>(2);
+    public List<int> idList = new List<int>();
 
     void Start()
     {
@@ -37,6 +37,11 @@ public class UdpServer : MonoBehaviour
                 clientIds[key] = nextId++; //Pegar o id e verificar se ele já tá na lista
                 string assignMsg = "ASSIGN:" + clientIds[key];
                 server.Send(Encoding.UTF8.GetBytes(assignMsg), assignMsg.Length, anyEP);
+
+                if (idList.Contains(clientIds["2"]))
+                {
+                    server.Send(Encoding.UTF8.GetBytes("START"), assignMsg.Length, anyEP);
+                }
             }
 
             int id = clientIds[key];
@@ -90,6 +95,22 @@ public class UdpServer : MonoBehaviour
                 string gunID = parts[2];
                 
                 string broadcast = $"BPOS: {id}; {x}; {y}; {gunID}";
+                byte[] bdata = Encoding.UTF8.GetBytes(broadcast);
+                
+                foreach (var kvp in clientIds)
+                {
+                    var part = kvp.Key.Split(':');
+                    IPEndPoint ep = new IPEndPoint(IPAddress.Parse(part[0]), int.Parse(part[1]));
+                    server.Send(bdata, bdata.Length, ep);
+                }
+            }
+
+            if (msg.StartsWith("MAP:"))
+            {
+                string[] parts = msg.Substring(4).Split(';');
+                string mapID = parts[0];
+                
+                string broadcast = $"MAP: {mapID};";
                 byte[] bdata = Encoding.UTF8.GetBytes(broadcast);
                 
                 foreach (var kvp in clientIds)

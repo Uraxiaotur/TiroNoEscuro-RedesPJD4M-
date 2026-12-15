@@ -32,4 +32,10 @@ public class GameOM
     {
         OnGameStarted?.Invoke();
     }
+    
+    public static event Action<int> OnMapLoaded;
+    public static void SetMapLoaded(int mapID)
+    {
+        OnMapLoaded?.Invoke(mapID);
+    }
 }

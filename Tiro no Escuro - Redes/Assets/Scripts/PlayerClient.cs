@@ -27,6 +27,9 @@ public class PlayerClient : MonoBehaviour
     public Sprite[] armasSprites;
     public GameObject[] armas;
     public GunTypes[] gunTypes;
+
+    [Header("UI")] 
+    public GameObject esperandoText;
     
     void OnEnable()
     {
@@ -46,7 +49,7 @@ public class PlayerClient : MonoBehaviour
     void Start()
     {
         client = new UdpClient();
-        serverEP = new IPEndPoint(IPAddress.Parse("10.57.1.50"), 5001);
+        serverEP = new IPEndPoint(IPAddress.Parse(serverIP), 5001);
         client.Connect(serverEP);
         receiveThread = new Thread(ReceiveData);
         receiveThread.Start();
@@ -148,12 +151,29 @@ public class PlayerClient : MonoBehaviour
                     
                     bullet.SetActive(true);
                 }
-                
             }
 
             if (msg.StartsWith("START"))
             {
                 GameOM.StartGame();
+                esperandoText.SetActive(false);
+                
+                if (myId == 0)
+                {
+                    MapLoader.Instance.LoadMap();
+                    client.Send(Encoding.UTF8.GetBytes($"MAP: {MapLoader.Instance.mapID}"), msg.Length);
+                }
+            }
+
+            if (msg.StartsWith("MAP:"))
+            {
+                string[] parts = msg.Substring(4).Split(';');
+                int id = int.Parse(parts[0]);
+
+                if (myId != 0)
+                {
+                    MapLoader.Instance.ReceiveMap(id);
+                }
             }
         }
     }
@@ -179,5 +199,11 @@ public class PlayerClient : MonoBehaviour
         string msg = "DEAD:" + playerID;
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
         //Adicionar GameManager para reiniciar a partida
+    }
+
+    void OnApplicationQuit()
+    {
+        string msg = "QUIT:" + myId;
+        client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
     }
 }
