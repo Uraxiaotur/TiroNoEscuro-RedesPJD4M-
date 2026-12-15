@@ -38,7 +38,7 @@ public class UdpServer : MonoBehaviour
                 string assignMsg = "ASSIGN:" + clientIds[key];
                 server.Send(Encoding.UTF8.GetBytes(assignMsg), assignMsg.Length, anyEP);
 
-                if (idList.Contains(clientIds["2"]))
+                if (idList.Contains(clientIds["1"]))
                 {
                     server.Send(Encoding.UTF8.GetBytes("START"), assignMsg.Length, anyEP);
                 }
