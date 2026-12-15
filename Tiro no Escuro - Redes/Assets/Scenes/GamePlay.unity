@@ -1348,6 +1348,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 97cb2bbea91330840b34ea436fde4295, type: 2}
   - {fileID: 11400000, guid: b8f632c8347e27346ac4a7090c18b000, type: 2}
   - {fileID: 11400000, guid: 2081851e47e5ce84cb400aec86212327, type: 2}
+  esperandoText: {fileID: 2034867694}
 --- !u!4 &1805929395
 Transform:
   m_ObjectHideFlags: 0
