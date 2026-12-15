@@ -50,6 +50,7 @@ public class PlayerClient : MonoBehaviour
         GameOM.OnBulletFired += SendBulletMessage;
         GameOM.OnGunCollected += ChangeRemoteGun;
         GameOM.OnDeath += SendDeathMessage;
+        GameOM.OnBulletSpawned += SpawnBullet;
     }
 
     void OnDisable()
@@ -57,6 +58,7 @@ public class PlayerClient : MonoBehaviour
         GameOM.OnBulletFired -= SendBulletMessage;
         GameOM.OnGunCollected -= ChangeRemoteGun;
         GameOM.OnDeath -= SendDeathMessage;
+        GameOM.OnBulletSpawned -= SpawnBullet;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -160,14 +162,15 @@ public class PlayerClient : MonoBehaviour
                     float dirX = float.Parse(parts[4], CultureInfo.InvariantCulture);
                     float dirY = float.Parse(parts[5], CultureInfo.InvariantCulture);
 
+                    bX = x;
+                    bY = y;
+                    bZ = z;
+                    
+                    bDirX = dirX;
+                    bDirY = dirY;
+
                     GameObject bullet = ObjectPoolManager.Instance.enemyBullet.Get();
-                    bullet.transform.position = new Vector3(x, y, -2);
-                    bullet.transform.rotation = Quaternion.Euler(0, 0, z);
-                    
-                    BulletPhysics bulletPhysics = bullet.GetComponent<BulletPhysics>();
-                    bulletPhysics.SetDirection(new Vector2(dirX, dirY));
-                    
-                    bullet.SetActive(true);
+                    GameOM.SpawnBullet(bullet);
                 }
             }
 
@@ -217,6 +220,17 @@ public class PlayerClient : MonoBehaviour
         string msg = "DEAD:" + playerID;
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
         //Adicionar GameManager para reiniciar a partida
+    }
+
+    void SpawnBullet(GameObject bullet)
+    {
+        bullet.transform.position = new Vector3(bX, bY, -2);
+        bullet.transform.rotation = Quaternion.Euler(0, 0, bZ);
+                    
+        BulletPhysics bulletPhysics = bullet.GetComponent<BulletPhysics>();
+        bulletPhysics.SetDirection(new Vector2(bDirX, bDirY));
+                    
+        bullet.SetActive(true);
     }
 
     void OnApplicationQuit()

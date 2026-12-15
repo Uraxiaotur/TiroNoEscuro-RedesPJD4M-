@@ -38,4 +38,11 @@ public class GameOM
     {
         OnMapLoaded?.Invoke(mapID);
     }
+    
+    public static event Action<GameObject> OnBulletSpawned;
+
+    public static void SpawnBullet(GameObject bullet)
+    {
+        OnBulletSpawned?.Invoke(bullet);
+    }
 }
