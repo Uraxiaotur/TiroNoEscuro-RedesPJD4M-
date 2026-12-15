@@ -86,7 +86,7 @@ public class PlayerClient : MonoBehaviour
                      + remoteGun.transform.rotation.z.ToString("F2", CultureInfo.InvariantCulture);
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
         
-        remotePlayer.transform.position = new Vector3(rX, rY, -2);
+        remotePlayer.transform.position = Vector3.Lerp(remotePlayer.transform.position, new Vector3(rX, rY, -2), Time.deltaTime * 10f);
         remoteGun.transform.rotation = Quaternion.Euler(0, 0, rZ);
 
         if (fired == 1)
