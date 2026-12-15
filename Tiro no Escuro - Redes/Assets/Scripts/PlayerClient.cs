@@ -17,6 +17,8 @@ public class PlayerClient : MonoBehaviour
 
     [Header ("Informações Player Local")]
     public GameObject localPlayer;
+    Rigidbody2D localRb;
+
     public GameObject localGun;
     public PlayerShooter pS;
     
@@ -48,6 +50,7 @@ public class PlayerClient : MonoBehaviour
     //Estatisticas da partida
     public bool isGameStarted = false;
     public int mapID = -1;
+    public bool playerDead = false;
 
     void OnEnable()
     {
@@ -55,6 +58,7 @@ public class PlayerClient : MonoBehaviour
         GameOM.OnGunCollected += ChangeRemoteGun;
         GameOM.OnDeath += SendDeathMessage;
         GameOM.OnBulletSpawned += SpawnBullet;
+        GameOM.OnGameStarted += RestartPosition;
     }
 
     void OnDisable()
@@ -63,6 +67,7 @@ public class PlayerClient : MonoBehaviour
         GameOM.OnGunCollected -= ChangeRemoteGun;
         GameOM.OnDeath -= SendDeathMessage;
         GameOM.OnBulletSpawned -= SpawnBullet;
+        GameOM.OnGameStarted -= RestartPosition;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -76,6 +81,8 @@ public class PlayerClient : MonoBehaviour
         client.Send(Encoding.UTF8.GetBytes("HELLO"), 5);
         
         armas = GameObject.FindGameObjectsWithTag("Arma");
+        localRb = localPlayer.GetComponent<Rigidbody2D>();
+        localRb.bodyType = RigidbodyType2D.Static;
     }
 
     // Update is called once per frame
@@ -96,14 +103,17 @@ public class PlayerClient : MonoBehaviour
             fired = 0;
         }
 
-        if (isGameStarted && myId == 0 && mapID == -1)
+        if (isGameStarted && myId == 0)
         {
-            mapID = MapLoader.Instance.mapID;
-            client.Send(Encoding.UTF8.GetBytes($"MAP: {mapID}"), mapID.ToString().Length);
+            localPlayer.transform.position = GameObject.Find("SpawnPoint1").transform.position;
+            localRb.bodyType = RigidbodyType2D.Dynamic;
+            localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
         }
-        else if (isGameStarted && myId != 0 && mapID == -1)
+        else if (isGameStarted && myId == 1)
         {
-            MapLoader.Instance.ReceiveMap(mapID);
+            localPlayer.transform.position = GameObject.Find("SpawnPoint2").transform.position;
+            localRb.bodyType = RigidbodyType2D.Dynamic;
+            localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
         }
     }
 
@@ -246,5 +256,21 @@ public class PlayerClient : MonoBehaviour
     {
         string msg = "QUIT:" + myId;
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
+    }
+
+    void RestartPosition()
+    {
+        if (myId == 0)
+        {
+            localPlayer.transform.position = GameObject.Find("SpawnPoint1").transform.position;
+            localRb.bodyType = RigidbodyType2D.Dynamic;
+            localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        }
+        else if (myId == 1)
+        {
+            localPlayer.transform.position = GameObject.Find("SpawnPoint2").transform.position;
+            localRb.bodyType = RigidbodyType2D.Dynamic;
+            localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
+        }
     }
 }

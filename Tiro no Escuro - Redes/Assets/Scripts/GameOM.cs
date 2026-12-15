@@ -40,7 +40,6 @@ public class GameOM
     }
     
     public static event Action<float, float, float, float, float> OnBulletSpawned;
-
     public static void SpawnBullet(float x, float y, float z, float dirX, float dirY)
     {
         OnBulletSpawned?.Invoke(x, y, z, dirX, dirY);

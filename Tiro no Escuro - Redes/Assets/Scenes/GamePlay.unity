@@ -456,6 +456,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2896843984455377988, guid: 0d742dc635611e2479d1ae692ea46d53, type: 3}
+      propertyPath: m_Name
+      value: SpawnPoint1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5237973783926842797, guid: 0d742dc635611e2479d1ae692ea46d53, type: 3}
+      propertyPath: m_Name
+      value: SpawnPoint2
+      objectReference: {fileID: 0}
     - target: {fileID: 5813843346510749456, guid: 0d742dc635611e2479d1ae692ea46d53, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1413,6 +1421,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2081851e47e5ce84cb400aec86212327, type: 2}
   isGameStarted: 0
   mapID: -1
+  playerDead: 0
 --- !u!4 &1805929395
 Transform:
   m_ObjectHideFlags: 0

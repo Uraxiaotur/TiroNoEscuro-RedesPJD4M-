@@ -16,6 +16,11 @@ public class PlayerHealth : MonoBehaviour
 
     [SerializeField] private PlayerClient playerClient;
 
+    private void OnEnable()
+    {
+        GameOM.OnDeath += PlayerDeath;
+    }
+
     void Start()
     {
         playerClient = GameObject.FindGameObjectWithTag("Client").GetComponent<PlayerClient>();
@@ -44,6 +49,18 @@ public class PlayerHealth : MonoBehaviour
             
             deathParticles.Play();
             GameOM.PlayerDeath(playerClient.myId.ToString());
+        }
+    }
+
+    private void PlayerDeath(string player)
+    {
+        if (player == playerClient.myId.ToString())
+        {
+            sr.enabled = true;
+            playerController.speed = 3f;
+            playerShooter.enabled = true;
+
+            GameOM.StartGame();
         }
     }
 
