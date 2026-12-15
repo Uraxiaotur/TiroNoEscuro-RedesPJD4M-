@@ -114,7 +114,7 @@ public class PlayerClient : MonoBehaviour
             if (msg.StartsWith("POS:"))
             {
                 string[] parts = msg.Substring(4).Split(';');
-                if (parts.Length == 3)
+                if (parts.Length == 4)
                 {
                     int id = int.Parse(parts[0]);
                     if (id != myId)
