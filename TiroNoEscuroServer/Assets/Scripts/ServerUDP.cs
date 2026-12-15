@@ -15,6 +15,8 @@ public class UdpServer : MonoBehaviour
     int nextId = 0;
     public List<int> idList = new List<int>();
 
+    public bool gameStarted = false;
+
     void Start()
     {
         server = new UdpClient(5001);
@@ -26,9 +28,10 @@ public class UdpServer : MonoBehaviour
 
     void Update()
     {
-        if (nextId == 2)
+        if (nextId == 2 && !gameStarted)
         {
             string broadcast = "START";
+            gameStarted = true;
             Debug.Log(broadcast);
             byte[] bdata = Encoding.UTF8.GetBytes(broadcast);
             
@@ -61,7 +64,7 @@ public class UdpServer : MonoBehaviour
             {
                 string coords = msg.Substring(4);
                 string[] parts = coords.Split(';');
-                string broadcast = $"POS:{id};{coords}]";
+                string broadcast = $"POS:{id};{parts[0]};{parts[1]};{parts[2]}]";
                 Debug.Log(broadcast);
                 byte[] bdata = Encoding.UTF8.GetBytes(broadcast);
 
