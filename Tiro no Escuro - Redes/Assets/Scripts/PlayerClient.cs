@@ -41,7 +41,7 @@ public class PlayerClient : MonoBehaviour
     private float bX;
     private float bY;
     private float bZ;
-    private bool fired;
+    private int fired;
 
     //Direções das balas
     private float bDirX;
@@ -89,9 +89,10 @@ public class PlayerClient : MonoBehaviour
         remotePlayer.transform.position = new Vector3(rX, rY, -2);
         remoteGun.transform.rotation = Quaternion.Euler(0, 0, rZ);
 
-        if (fired)
+        if (fired == 1)
         {
             GameOM.SpawnBullet(bX, bY, bZ, bDirX, bDirY);
+            fired = 0;
         }
     }
 
@@ -176,8 +177,7 @@ public class PlayerClient : MonoBehaviour
                     bDirX = dirX;
                     bDirY = dirY;
 
-                    fired = true;
-                    fired = false;
+                    fired = 1;
                 }
             }
 
