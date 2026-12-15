@@ -45,7 +45,10 @@ public class PlayerClient : MonoBehaviour
     private float bDirX;
     private float bDirY;
     
-    
+    //Estatisticas da partida
+    public bool isGameStarted = false;
+    public int mapID = -1;
+
     void OnEnable()
     {
         GameOM.OnBulletFired += SendBulletMessage;
@@ -91,6 +94,16 @@ public class PlayerClient : MonoBehaviour
         {
             GameOM.SpawnBullet(bX, bY, bZ, bDirX, bDirY);
             fired = 0;
+        }
+
+        if (isGameStarted && myId == 0 && mapID == -1)
+        {
+            mapID = MapLoader.Instance.mapID;
+            client.Send(Encoding.UTF8.GetBytes($"MAP: {mapID}"), mapID.ToString().Length);
+        }
+        else if (isGameStarted && myId != 0 && mapID == -1)
+        {
+            MapLoader.Instance.ReceiveMap(mapID);
         }
     }
 
@@ -181,24 +194,14 @@ public class PlayerClient : MonoBehaviour
 
             if (msg.StartsWith("START"))
             {
-                GameOM.StartGame();
-                
-                if (myId == 0)
-                {
-                    MapLoader.Instance.LoadMap();
-                    client.Send(Encoding.UTF8.GetBytes($"MAP: {MapLoader.Instance.mapID}"), msg.Length);
-                }
+                isGameStarted = true;
             }
 
             if (msg.StartsWith("MAP:"))
             {
                 string[] parts = msg.Substring(4).Split(';');
                 int id = int.Parse(parts[0]);
-
-                if (myId != 0)
-                {
-                    MapLoader.Instance.ReceiveMap(id);
-                }
+                //MapLoader.Instance.ReceiveMap(id);
             }
         }
     }
