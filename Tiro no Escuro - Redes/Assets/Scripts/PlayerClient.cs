@@ -108,12 +108,16 @@ public class PlayerClient : MonoBehaviour
             localPlayer.transform.position = GameObject.Find("SpawnPoint1").transform.position;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
+
+            isGameStarted = false;
         }
         else if (isGameStarted && myId == 1)
         {
             localPlayer.transform.position = GameObject.Find("SpawnPoint2").transform.position;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
+
+            isGameStarted = false;
         }
     }
 
@@ -131,7 +135,13 @@ public class PlayerClient : MonoBehaviour
                 myId = int.Parse(msg.Substring(7));
                 Debug.Log("[Cliente] Meu ID = " + myId);
             }
-            
+
+            if (msg.StartsWith("START:"))
+            {
+                Debug.Log("[Cliente] Partida iniciada!");
+                isGameStarted = true;
+            }
+
             if (msg.StartsWith("POS:"))
             {
                 string[] parts = msg.Substring(4).Split(';');
@@ -200,11 +210,6 @@ public class PlayerClient : MonoBehaviour
 
                     fired = 1;
                 }
-            }
-
-            if (msg.StartsWith("START:"))
-            {
-                isGameStarted = true;
             }
 
             if (msg.StartsWith("MAP:"))

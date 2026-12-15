@@ -28,9 +28,9 @@ public class UdpServer : MonoBehaviour
 
     void Update()
     {
-        if (nextId == 2 && !gameStarted)
+        if (idList.Count == 2 && !gameStarted)
         {
-            string broadcast = "START";
+            string broadcast = "START:";
             gameStarted = true;
             Debug.Log(broadcast);
             byte[] bdata = Encoding.UTF8.GetBytes(broadcast);
@@ -55,6 +55,7 @@ public class UdpServer : MonoBehaviour
             if (!clientIds.ContainsKey(key))
             {
                 clientIds[key] = nextId++; //Pegar o id e verificar se ele já tá na lista
+                idList.Add(clientIds[key]);
                 string assignMsg = "ASSIGN:" + clientIds[key];
                 server.Send(Encoding.UTF8.GetBytes(assignMsg), assignMsg.Length, anyEP);
             }
