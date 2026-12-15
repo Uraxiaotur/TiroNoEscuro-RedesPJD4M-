@@ -5,6 +5,7 @@ using System.Net;
 using System.Text;
 using System.Threading;
 using System.Globalization;
+using UnityEngine.Pool;
 
 public class PlayerClient : MonoBehaviour
 {
@@ -168,9 +169,8 @@ public class PlayerClient : MonoBehaviour
                     
                     bDirX = dirX;
                     bDirY = dirY;
-
-                    GameObject bullet = ObjectPoolManager.Instance.enemyBullet.Get();
-                    GameOM.SpawnBullet(bullet);
+                    
+                    GameOM.SpawnBullet(bX, bY, bZ, bDirX, bDirY);
                 }
             }
 
@@ -222,10 +222,12 @@ public class PlayerClient : MonoBehaviour
         //Adicionar GameManager para reiniciar a partida
     }
 
-    void SpawnBullet(GameObject bullet)
+    void SpawnBullet(float x, float y, float z, float dirX, float dirY)
     {
-        bullet.transform.position = new Vector3(bX, bY, -2);
-        bullet.transform.rotation = Quaternion.Euler(0, 0, bZ);
+        GameObject bullet = ObjectPoolManager.Instance.enemyBullet.Get();
+        
+        bullet.transform.position = new Vector3(x, y, -2);
+        bullet.transform.rotation = Quaternion.Euler(0, 0, z);
                     
         BulletPhysics bulletPhysics = bullet.GetComponent<BulletPhysics>();
         bulletPhysics.SetDirection(new Vector2(bDirX, bDirY));

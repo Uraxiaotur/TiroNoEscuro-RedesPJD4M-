@@ -39,10 +39,10 @@ public class GameOM
         OnMapLoaded?.Invoke(mapID);
     }
     
-    public static event Action<GameObject> OnBulletSpawned;
+    public static event Action<float, float, float, float, float> OnBulletSpawned;
 
-    public static void SpawnBullet(GameObject bullet)
+    public static void SpawnBullet(float x, float y, float z, float dirX, float dirY)
     {
-        OnBulletSpawned?.Invoke(bullet);
+        OnBulletSpawned?.Invoke(x, y, z, dirX, dirY);
     }
 }
