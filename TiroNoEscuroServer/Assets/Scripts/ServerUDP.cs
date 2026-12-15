@@ -26,9 +26,9 @@ public class UdpServer : MonoBehaviour
 
     void Update()
     {
-        if (idList.Count >= 2)
+        if (idList.Count == 2)
         {
-            string broadcast = $"START";
+            string broadcast = "START";
             Debug.Log(broadcast);
             byte[] bdata = Encoding.UTF8.GetBytes(broadcast);
             
@@ -137,7 +137,7 @@ public class UdpServer : MonoBehaviour
             {
                 string quitMsg = msg.Substring(5);
                 string[] parts = quitMsg.Split(' ');
-                int idToRemove = int.Parse(parts[1]);
+                int idToRemove = int.Parse(parts[0]);
 
                 Debug.Log($"Client {idToRemove} quit");
                 clientIds.Remove(idToRemove.ToString());

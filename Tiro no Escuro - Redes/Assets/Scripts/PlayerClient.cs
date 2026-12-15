@@ -31,6 +31,11 @@ public class PlayerClient : MonoBehaviour
     [Header("UI")] 
     public GameObject esperandoText;
     
+    //Estatisticas remotePlayer
+    private float rX;
+    private float rY;
+    private float rZ;
+    
     void OnEnable()
     {
         GameOM.OnBulletFired += SendBulletMessage;
@@ -66,6 +71,9 @@ public class PlayerClient : MonoBehaviour
                      + ";" + localPlayer.transform.position.y.ToString("F2", CultureInfo.InvariantCulture) + ";" 
                      + remoteGun.transform.rotation.z.ToString("F2", CultureInfo.InvariantCulture);
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
+        
+        remotePlayer.transform.position = new Vector3(rX, rY, -2);
+        remoteGun.transform.rotation = Quaternion.Euler(0, 0, rZ);
     }
 
     void ReceiveData()
