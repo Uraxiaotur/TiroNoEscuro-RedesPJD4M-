@@ -88,24 +88,16 @@ public class PlayerClient : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Debug.Log(localGun.transform.rotation.eulerAngles.z);
+
         //Posição do player remoto e da rotação da arma dele
         string msg = "POS:" + localPlayer.transform.position.x.ToString("F2", CultureInfo.InvariantCulture) 
                      + ";" + localPlayer.transform.position.y.ToString("F2", CultureInfo.InvariantCulture) + ";" 
-                     + localGun.transform.rotation.z.ToString("F4", CultureInfo.InvariantCulture);
+                     + localGun.transform.rotation.eulerAngles.z.ToString("F2", CultureInfo.InvariantCulture);
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
         
         remotePlayer.transform.position = Vector3.Lerp(remotePlayer.transform.position, new Vector3(rX, rY, -2), Time.deltaTime * 10f);
         remoteGun.transform.rotation = Quaternion.Euler(0, 0, rZ);
-
-        if (rZ > 90f || rZ < -90f)
-        {
-            remoteGun.transform.localScale = new Vector3(1, -1, 1);
-            remoteGun.transform.rotation = Quaternion.Euler(0, 0, rZ * 1.2f);
-        }
-        else
-        {
-            remoteGun.transform.localScale = new Vector3(1, 1, 1);
-        }
 
         if (fired == 1)
         {
@@ -166,7 +158,7 @@ public class PlayerClient : MonoBehaviour
                         rY = playerY;
 
                         float gunZ = float.Parse(parts[3], CultureInfo.InvariantCulture);
-                        rZ = gunZ * 2f;
+                        rZ = gunZ;
                     }
                 }
             }
