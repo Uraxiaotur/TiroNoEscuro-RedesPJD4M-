@@ -61,10 +61,7 @@ public class UdpServer : MonoBehaviour
             {
                 string coords = msg.Substring(4);
                 string[] parts = coords.Split(';');
-                string x = parts[1];
-                string y = parts[2];
-                string z = parts[3];
-                string broadcast = $"POS:{id};{x};{y};{z}";
+                string broadcast = $"POS:{id};{coords}]";
                 Debug.Log(broadcast);
                 byte[] bdata = Encoding.UTF8.GetBytes(broadcast);
 

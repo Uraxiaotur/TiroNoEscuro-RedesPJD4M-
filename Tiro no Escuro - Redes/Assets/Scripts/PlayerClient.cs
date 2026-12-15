@@ -36,6 +36,15 @@ public class PlayerClient : MonoBehaviour
     private float rY;
     private float rZ;
     
+    //Estatisticas das balas
+    private float bX;
+    private float bY;
+    private float bZ;
+
+    //Direções das balas
+    private float bDirX;
+    private float bDirY;
+    
     void OnEnable()
     {
         GameOM.OnBulletFired += SendBulletMessage;
@@ -104,7 +113,7 @@ public class PlayerClient : MonoBehaviour
                         rX = playerX;
                         rY = playerY;
 
-                        float gunZ = float.Parse(parts[1], CultureInfo.InvariantCulture);
+                        float gunZ = float.Parse(parts[3], CultureInfo.InvariantCulture);
                         rZ = gunZ;
 
                     }
