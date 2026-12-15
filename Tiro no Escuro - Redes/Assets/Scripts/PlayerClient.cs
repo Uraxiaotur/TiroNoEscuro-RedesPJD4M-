@@ -101,10 +101,11 @@ public class PlayerClient : MonoBehaviour
                     {
                         float playerX = float.Parse(parts[1], CultureInfo.InvariantCulture);
                         float playerY = float.Parse(parts[2], CultureInfo.InvariantCulture);
-                        remotePlayer.transform.position = new Vector3(playerX, playerY, -2);
+                        rX = playerX;
+                        rY = playerY;
 
                         float gunZ = float.Parse(parts[1], CultureInfo.InvariantCulture);
-                        remoteGun.transform.rotation = Quaternion.Euler(0, 0, gunZ);
+                        rZ = gunZ;
 
                     }
                 }
