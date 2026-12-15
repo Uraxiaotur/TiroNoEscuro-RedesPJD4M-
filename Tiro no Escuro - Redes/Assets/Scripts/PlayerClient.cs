@@ -12,6 +12,7 @@ public class PlayerClient : MonoBehaviour
     Thread receiveThread;
     IPEndPoint serverEP;
     public int myId = -1;
+    public string serverIP;
 
     [Header ("Informações Player Local")]
     public GameObject localPlayer;
@@ -45,7 +46,7 @@ public class PlayerClient : MonoBehaviour
     void Start()
     {
         client = new UdpClient();
-        serverEP = new IPEndPoint(IPAddress.Parse("10.57.1.111"), 5001);
+        serverEP = new IPEndPoint(IPAddress.Parse("10.57.1.50"), 5001);
         client.Connect(serverEP);
         receiveThread = new Thread(ReceiveData);
         receiveThread.Start();
@@ -126,7 +127,7 @@ public class PlayerClient : MonoBehaviour
 
             if (msg.StartsWith("BPOS:"))
             {
-                string[] parts = msg.Substring(4).Split(';');
+                string[] parts = msg.Substring(5).Split(';');
 
                 int id = int.Parse(parts[0]);
                 if (id != myId)
@@ -148,6 +149,11 @@ public class PlayerClient : MonoBehaviour
                     bullet.SetActive(true);
                 }
                 
+            }
+
+            if (msg.StartsWith("START"))
+            {
+                GameOM.StartGame();
             }
         }
     }

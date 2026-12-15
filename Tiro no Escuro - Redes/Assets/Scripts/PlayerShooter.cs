@@ -21,7 +21,7 @@ public class PlayerShooter : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         nextFireTime -= Time.deltaTime;
         Shoot();
@@ -72,7 +72,6 @@ public class PlayerShooter : MonoBehaviour
             }
             else if (currentGun.gunName == "Espingarda")
             {
-
                 for (int i = 0; i <= 3; i++)
                 {
                     GameObject bullet = ObjectPoolManager.Instance.playerBullets.Get();
@@ -118,7 +117,7 @@ public class PlayerShooter : MonoBehaviour
     private IEnumerator ChangeOldGun(GameObject groundGun)
     {
         oldGun = currentGun;
-        yield return new WaitForSeconds(0.05f);
+        yield return new WaitForSeconds(0.1f);
         currentGun = groundGun.GetComponent<GunCollectable>().gunType;
         yield return new WaitForSeconds(0.1f);
 
