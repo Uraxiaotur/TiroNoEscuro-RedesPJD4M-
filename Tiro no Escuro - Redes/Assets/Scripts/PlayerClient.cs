@@ -202,7 +202,7 @@ public class PlayerClient : MonoBehaviour
                 }
             }
 
-            if (msg.StartsWith("START"))
+            if (msg.StartsWith("START:"))
             {
                 isGameStarted = true;
             }
