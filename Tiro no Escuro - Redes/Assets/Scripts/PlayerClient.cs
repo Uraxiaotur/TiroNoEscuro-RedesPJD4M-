@@ -209,8 +209,8 @@ public class PlayerClient : MonoBehaviour
     void SendBulletMessage(Vector3 position, float rotation, Vector3 direction)
     {
         string msg = "BPOS:" + myId + ";" + position.x.ToString("F2", CultureInfo.InvariantCulture) + ";" + position.y.ToString("F2", CultureInfo.InvariantCulture) +
-            ";" + rotation.ToString("F2", CultureInfo.InvariantCulture)
-            + ";" + direction.x.ToString("F2", CultureInfo.InvariantCulture) + ";" + direction.y.ToString("F2", CultureInfo.InvariantCulture);
+            ";" + rotation.ToString("F4", CultureInfo.InvariantCulture)
+            + ";" + direction.x.ToString("F4", CultureInfo.InvariantCulture) + ";" + direction.y.ToString("F4", CultureInfo.InvariantCulture);
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
     }
 

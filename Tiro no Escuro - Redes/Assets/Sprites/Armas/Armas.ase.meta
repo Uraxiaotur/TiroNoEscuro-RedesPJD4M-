@@ -190,7 +190,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 24}
   - name: Frame_3
     originalName: 
-    pivot: {x: 0.5, y: -1}
+    pivot: {x: 0.5, y: -0.8333334}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -198,8 +198,8 @@ ScriptedImporter:
       serializedVersion: 2
       x: 28
       y: 4
-      width: 10
-      height: 5
+      width: 6
+      height: 6
     spriteID: 546802c7344a2ee4b8d2fb387e2cdbe2
     spriteBone: []
     spriteOutline: []
@@ -255,10 +255,10 @@ ScriptedImporter:
       frameIndex: 3
       additiveSortOrder: 0
       cellRect:
-        x: 3
+        x: 5
         y: 5
-        width: 10
-        height: 5
+        width: 6
+        height: 6
       spriteId: 546802c7344a2ee4b8d2fb387e2cdbe2
     linkedCells: []
     tileCells: []

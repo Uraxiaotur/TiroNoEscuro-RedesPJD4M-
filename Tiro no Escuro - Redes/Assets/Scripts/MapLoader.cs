@@ -28,7 +28,7 @@ public class MapLoader : MonoBehaviour
 
     public void LoadMap()
     {
-        int mapId = Random.Range(0, levels.Length);
+        int mapId = Random.Range(0, 2);
         
         Instantiate(levels[mapId], new Vector3(0, 0, 0), Quaternion.identity);
         GameOM.SetMapLoaded(mapId);
