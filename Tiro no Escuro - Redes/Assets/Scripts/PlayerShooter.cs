@@ -19,7 +19,7 @@ public class PlayerShooter : MonoBehaviour
     void Start()
     {
         mousePos = Camera.main.WorldToScreenPoint(Input.mousePosition);
-        client = GameObject.Find("Client").GetComponent<PlayerClient>().ar;
+        client = GameObject.Find("Client").GetComponent<PlayerClient>().armas;
     }
 
     // Update is called once per frame
