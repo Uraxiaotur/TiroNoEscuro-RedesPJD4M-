@@ -98,6 +98,21 @@ public class UdpServer : MonoBehaviour
                     server.Send(bdata, bdata.Length, ep);
                 }
             }
+            
+            if (msg.StartsWith("DEAD:"))
+            {
+                string[] parts = msg.Substring(5).Split(';');
+
+                string boardcast = $"DEAD: {id}";
+                byte[] bdata = Encoding.UTF8.GetBytes(boardcast);
+
+                foreach (var kvp in clientIds)
+                {
+                    var part = kvp.Key.Split(':');
+                    IPEndPoint ep = new IPEndPoint(IPAddress.Parse(part[0]), int.Parse(part[1]));
+                    server.Send(bdata, bdata.Length, ep);
+                }
+            }
 
             if (msg.StartsWith("RGUN:"))
             {

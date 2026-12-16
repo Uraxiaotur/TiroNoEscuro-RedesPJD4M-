@@ -28,6 +28,7 @@ public class PlayerClient : MonoBehaviour
     public GameObject remotePlayer;
     public GameObject remoteGun;
     public Sprite[] gunSprites;
+    public SpriteRenderer remoteGunSr;
     public Transform remoteFirePoint;
 
     [Header("Armas pelo mapa")] 
@@ -54,6 +55,7 @@ public class PlayerClient : MonoBehaviour
     public bool isGameStarted = false;
     public int mapID = -1;
     public bool playerDead = false;
+    public int winnerPlayerID;
 
     //Se alguma arma do mapa mudou
     public bool gunChanged = false;
@@ -155,7 +157,7 @@ public class PlayerClient : MonoBehaviour
                 {
                     arma.GetComponent<GunCollectable>().gunType = gunTypes[oldGun.gunID];
                     arma.GetComponent<SpriteRenderer>().sprite = gunTypes[oldGun.gunID].gunSprite;
-                    remoteGun.GetComponent<SpriteRenderer>().sprite = gunTypes[newGunType.gunID].gunSprite;
+                    remoteGunSr.sprite = gunTypes[newGunType.gunID].gunSprite;
                 }
             }
             gunChanged = false;
@@ -163,7 +165,6 @@ public class PlayerClient : MonoBehaviour
 
         if (remotePlayerDied)
         {
-            remotePlayer.GetComponent<SpriteRenderer>().enabled = false;
             RestartPosition();
         }
 
@@ -234,12 +235,12 @@ public class PlayerClient : MonoBehaviour
                 
                 if (int.Parse(parts[0]) == 0)
                 {
-                    victoryText.text = "Player 2 venceu";
+                    winnerPlayerID = 1;
                     localPlayerDied = true;
                 }
                 else if (int.Parse(parts[0]) == 1)
                 {
-                    victoryText.text = "Player 1 venceu";
+                    winnerPlayerID = 0;
                     remotePlayerDied = true;
                 }
 
@@ -338,6 +339,23 @@ public class PlayerClient : MonoBehaviour
         remotePlayer.GetComponent<SpriteRenderer>().enabled = true;
 
         localPlayer.GetComponent<SpriteRenderer>().enabled = true;
+
+        if (remotePlayerDied || localPlayerDied)
+        {
+            if (winnerPlayerID == 0)
+            {
+                victoryText.enabled = true;
+                victoryText.text = ("Player 2 venceu");
+            }
+            else if (winnerPlayerID == 1)
+            {
+                victoryText.enabled = true;
+                victoryText.text = ("Player 1 venceu");
+            }
+
+            yield return new WaitForSeconds(1.5f);
+
+        }
 
         if (myId == 0)
         {
