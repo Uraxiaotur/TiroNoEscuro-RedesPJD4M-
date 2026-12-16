@@ -20,6 +20,7 @@ public class PlayerClient : MonoBehaviour
     [Header ("Informações Player Local")]
     public GameObject localPlayer;
     Rigidbody2D localRb;
+    public Transform spawnPoint;
 
     public GameObject localGun;
     public PlayerShooter pS;
@@ -102,16 +103,18 @@ public class PlayerClient : MonoBehaviour
 
         if (myId == 0)
         {
-            localPlayer.transform.position = GameObject.Find("SpawnPoint1").transform.position;
+            spawnPoint = GameObject.Find("SpawnPoint1").transform.position;
 
             isGameStarted = false;
         }
-        else if (isGameStarted && myId == 1)
+        else if (myId == 1)
         {
-            localPlayer.transform.position = GameObject.Find("SpawnPoint2").transform.position;
+            spawnPoint = GameObject.Find("SpawnPoint2").transform.position;
 
             isGameStarted = false;
         }
+
+        localPlayer.transform.position = spawnPoint;
     }
 
     // Update is called once per frame
@@ -134,7 +137,7 @@ public class PlayerClient : MonoBehaviour
 
         if (isGameStarted && myId == 0)
         {
-            localPlayer.transform.position = GameObject.Find("SpawnPoint1").transform.position;
+            localPlayer.transform.position = spawnPoint;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
@@ -142,7 +145,7 @@ public class PlayerClient : MonoBehaviour
         }
         else if (isGameStarted && myId == 1)
         {
-            localPlayer.transform.position = GameObject.Find("SpawnPoint2").transform.position;
+            localPlayer.transform.position = spawnPoint;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
@@ -165,12 +168,12 @@ public class PlayerClient : MonoBehaviour
 
         if (remotePlayerDied)
         {
-            RestartPosition();
+            StartCoroutine(RestartPosition());
         }
 
         if (localPlayerDied)
         {
-            RestartPosition();
+            StartCoroutine(RestartPosition());
         }
     }
 
@@ -354,7 +357,7 @@ public class PlayerClient : MonoBehaviour
             }
 
             yield return new WaitForSeconds(1.5f);
-
+            localPlayer.transform.position = spawnPoint;
         }
 
         if (myId == 0)
