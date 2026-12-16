@@ -158,10 +158,14 @@ public class PlayerClient : MonoBehaviour
 
         if (remotePlayerDied)
         {
+            remotePlayerDied = false;
+            localPlayerDied = false;
             StartCoroutine(RestartPosition());
         }
         else if (localPlayerDied)
         {
+            remotePlayerDied = false;
+            localPlayerDied = false;
             StartCoroutine(RestartPosition());
         }
     }
