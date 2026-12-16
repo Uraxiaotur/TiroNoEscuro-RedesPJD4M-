@@ -73,7 +73,7 @@ public class PlayerHealth : MonoBehaviour
 
     public void RefillHealthBar(string playerId)
     {
-        health = 4;
+        health = 3;
         playerController.speed = 3f;
         playerShooter.enabled = true;
         sr.enabled = true;
