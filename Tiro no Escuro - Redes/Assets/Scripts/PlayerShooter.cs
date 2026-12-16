@@ -130,7 +130,7 @@ public class PlayerShooter : MonoBehaviour
         {
             StartCoroutine(ChangeOldGun(coll.gameObject));
 
-            GameOM.CollectGun(coll.transform.position, currentGun.gunID);
+            GameOM.CollectGun(coll.transform.position, currentGun.gunID, coll.GetComponent<GunTypes>().gunID);
             ChangeGunStats();
         }
     }

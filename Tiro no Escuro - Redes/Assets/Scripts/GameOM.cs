@@ -21,10 +21,10 @@ public class GameOM
         OnBulletFired?.Invoke(position, rotation, direction);
     }
 
-    public static event Action<Vector3, int> OnGunCollected;
-    public static void CollectGun(Vector3 gunPosition, int gunID)
+    public static event Action<Vector3, int, int> OnGunCollected;
+    public static void CollectGun(Vector3 gunPosition, int gunID, int newGunID)
     {
-        OnGunCollected?.Invoke(gunPosition, gunID);
+        OnGunCollected?.Invoke(gunPosition, gunID, newGunID);
     }
 
     public static event Action OnGameStarted;

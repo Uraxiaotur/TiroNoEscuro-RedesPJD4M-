@@ -57,7 +57,7 @@ public class PlayerClient : MonoBehaviour
     public bool gunChanged = false;
     private float gX;
     private float gY;
-    private Sprite newGunSprite;
+    private GunTypes oldGun;
     private GunTypes newGunType;
 
     void OnEnable()
@@ -134,7 +134,8 @@ public class PlayerClient : MonoBehaviour
             {
                 if (arma.transform.position == new Vector3(gX, gY, -1))
                 {
-                    arma.GetComponent<GunCollectable>().gunType = gunTypes[newGunType.gunID];
+                    arma.GetComponent<GunCollectable>().gunType = gunTypes[oldGun.gunID];
+                    arma.GetComponent<SpriteRenderer>().sprite = gunTypes[oldGun.gunID].gunSprite;
                     remoteGun.GetComponent<SpriteRenderer>().sprite = gunTypes[newGunType.gunID].gunSprite;
                 }
             }
@@ -191,7 +192,8 @@ public class PlayerClient : MonoBehaviour
 
                 Debug.Log($"{parts[0]}, {parts[1]}, {parts[2]}, {parts[3]}");
 
-                remoteGun.GetComponent<GunTypes>().gunSprite = gunTypes[int.Parse(parts[3])].gunSprite;
+                oldGun = gunTypes[int.Parse(parts[3])];
+                newGunType = gunTypes[int.Parse(parts[4])];
             }
             
             if (msg.StartsWith("DEAD:"))
@@ -244,11 +246,12 @@ public class PlayerClient : MonoBehaviour
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
     }
 
-    void ChangeRemoteGun(Vector3 position, int gunID) //Muda a arma do jogador na tela do outro
+    void ChangeRemoteGun(Vector3 position, int gunID, int newGunID) //Muda a arma do jogador na tela do outro
     {
         string msg = "RGUN:" + position.x.ToString("F2", CultureInfo.InvariantCulture) + ";" +
                      position.y.ToString("F2", CultureInfo.InvariantCulture) + ";" +
-                     gunID.ToString(CultureInfo.InvariantCulture);
+                     gunID.ToString(CultureInfo.InvariantCulture) + ";" +
+                     newGunID.ToString(CultureInfo.InvariantCulture);
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
     }
 
