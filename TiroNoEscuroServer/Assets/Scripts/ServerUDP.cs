@@ -117,11 +117,11 @@ public class UdpServer : MonoBehaviour
             if (msg.StartsWith("RGUN:"))
             {
                 string[] parts = msg.Substring(5).Split(';');
-                string gunEntity = parts[0];
+                string arrayPosition = parts[0];
                 string gunID = parts[1];
                 string newGunID = parts[2];
                 
-                string broadcast = $"RGUN: {id}; {gunEntity}; {gunID}; {newGunID}";
+                string broadcast = $"RGUN: {id}; {arrayPosition}; {gunID}; {newGunID}";
                 byte[] bdata = Encoding.UTF8.GetBytes(broadcast);
                 
                 foreach (var kvp in clientIds)

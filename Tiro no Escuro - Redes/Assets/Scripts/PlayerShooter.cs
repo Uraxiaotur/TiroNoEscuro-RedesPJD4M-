@@ -10,6 +10,7 @@ public class PlayerShooter : MonoBehaviour
     [SerializeField] public float fireRate = 0.5f;
 
     private float nextFireTime = 0f;
+    int newGunArrayPosition;
     private GunTypes oldGun;
     private bool shooting;
     private bool collectingGun;
@@ -76,18 +77,10 @@ public class PlayerShooter : MonoBehaviour
             {
                 for (int i = 0; i <= 3; i++)
                 {
-                    GameObject bullet = ObjectPoolManager.Instance.playerBullets.Get();
-
-                    int gunSpread = Random.Range(0, firePoints.Length);
-
-                    bullet.transform.rotation = firePoints[gunSpread].rotation;
-                    bullet.transform.position = firePoints[gunSpread].position;
-
-                    bullet.GetComponent<BulletPhysics>().SetDirection(firePoints[gunSpread].right);
-                    bullet.SetActive(true);
-                    nextFireTime = fireRate;
-                    GameOM.SendBulletFired(bullet.transform.position, bullet.transform.rotation.z, firePoints[gunSpread].right);
+                    StartCoroutine(MultipleShots());
                 }
+
+                nextFireTime = fireRate;
             }
             else if (currentGun.gunName == "Metralhadora")
             {
@@ -107,6 +100,21 @@ public class PlayerShooter : MonoBehaviour
         }
     }
 
+    private IEnumerator MultipleShots()
+    {
+        GameObject bullet = ObjectPoolManager.Instance.playerBullets.Get();
+
+        int gunSpread = Random.Range(0, firePoints.Length);
+
+        bullet.transform.rotation = firePoints[gunSpread].rotation;
+        bullet.transform.position = firePoints[gunSpread].position;
+
+        bullet.GetComponent<BulletPhysics>().SetDirection(firePoints[gunSpread].right);
+        bullet.SetActive(true);
+
+        yield return new WaitForSecondsRealtime(0.1f);
+        GameOM.SendBulletFired(bullet.transform.position, bullet.transform.rotation.z, firePoints[gunSpread].right);
+    }
     private void ChangeGunStats()
     {
         SpriteRenderer armaSr = arma.GetComponent<SpriteRenderer>();
@@ -133,7 +141,17 @@ public class PlayerShooter : MonoBehaviour
 
             GunCollectable gunType = coll.gameObject.GetComponent<GunCollectable>();
 
-            GameOM.CollectGun(coll.GetEntityId().ToString(), currentGun.gunID, gunType.gunType.gunID);
+           
+            for (int i = 0; i <= client.Length; i++)
+            {
+                if (arma.name == coll.name)
+                {
+                    newGunArrayPosition = i;
+
+                }
+            }
+
+            GameOM.CollectGun(newGunArrayPosition, currentGun.gunID, gunType.gunType.gunID);
             ChangeGunStats();
         }
     }
