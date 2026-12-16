@@ -103,12 +103,12 @@ public class UdpServer : MonoBehaviour
             {
                 string[] parts = msg.Substring(5).Split(';');
                 
-                string x = parts[0];
-                string y = parts[1];
+                //string x = parts[0];
+                string gunEntity = parts[1];
                 string gunID = parts[2];
                 string newGunID = parts[3];
                 
-                string broadcast = $"RGUN: {id}; {x}; {y}; {gunID}; {newGunID}";
+                string broadcast = $"RGUN: {id}; {gunEntity}; {gunID}; {newGunID}";
                 byte[] bdata = Encoding.UTF8.GetBytes(broadcast);
                 
                 foreach (var kvp in clientIds)

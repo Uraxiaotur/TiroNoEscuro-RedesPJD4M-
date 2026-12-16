@@ -14,10 +14,12 @@ public class PlayerShooter : MonoBehaviour
     private bool shooting;
     private bool collectingGun;
     private Vector3 mousePos;
+    public GameObject[] client;
 
     void Start()
     {
         mousePos = Camera.main.WorldToScreenPoint(Input.mousePosition);
+        client = GameObject.Find("Client").GetComponent<PlayerClient>().ar;
     }
 
     // Update is called once per frame
@@ -131,7 +133,7 @@ public class PlayerShooter : MonoBehaviour
 
             GunCollectable gunType = coll.gameObject.GetComponent<GunCollectable>();
 
-            GameOM.CollectGun(coll.transform.position, currentGun.gunID, gunType.gunType.gunID);
+            GameOM.CollectGun(coll.GetEntityId().ToString(), currentGun.gunID, gunType.gunType.gunID);
             ChangeGunStats();
         }
     }

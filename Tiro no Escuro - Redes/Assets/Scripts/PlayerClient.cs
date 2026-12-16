@@ -6,6 +6,8 @@ using System.Text;
 using System.Threading;
 using System.Globalization;
 using UnityEngine.Pool;
+using UnityEngine.UI;
+using System.Collections;
 
 public class PlayerClient : MonoBehaviour
 {
@@ -55,10 +57,14 @@ public class PlayerClient : MonoBehaviour
 
     //Se alguma arma do mapa mudou
     public bool gunChanged = false;
-    private float gX;
-    private float gY;
+    private string gunEntity;
     private GunTypes oldGun;
     private GunTypes newGunType;
+
+    //Textos de vitória
+    public Text victoryText;
+    public bool remotePlayerDied;
+    public bool localPlayerDied;
 
     void OnEnable()
     {
@@ -66,7 +72,7 @@ public class PlayerClient : MonoBehaviour
         GameOM.OnGunCollected += ChangeRemoteGun;
         GameOM.OnDeath += SendDeathMessage;
         GameOM.OnBulletSpawned += SpawnBullet;
-        GameOM.OnGameStarted += RestartPosition;
+        GameOM.OnDeath += SendDeathMessage;
     }
 
     void OnDisable()
@@ -75,7 +81,7 @@ public class PlayerClient : MonoBehaviour
         GameOM.OnGunCollected -= ChangeRemoteGun;
         GameOM.OnDeath -= SendDeathMessage;
         GameOM.OnBulletSpawned -= SpawnBullet;
-        GameOM.OnGameStarted -= RestartPosition;
+        GameOM.OnDeath -= SendDeathMessage;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -132,7 +138,7 @@ public class PlayerClient : MonoBehaviour
         {
             foreach (GameObject arma in armas)
             {
-                if (arma.transform.position.x == gX && arma.transform.position.y == gY)
+                if (arma.GetEntityId().ToString() == gunEntity)
                 {
                     arma.GetComponent<GunCollectable>().gunType = gunTypes[oldGun.gunID];
                     arma.GetComponent<SpriteRenderer>().sprite = gunTypes[oldGun.gunID].gunSprite;
@@ -140,6 +146,17 @@ public class PlayerClient : MonoBehaviour
                 }
             }
             gunChanged = false;
+        }
+
+        if (remotePlayerDied)
+        {
+            remotePlayer.GetComponent<SpriteRenderer>().enabled = false;
+            RestartPosition();
+        }
+
+        if (localPlayerDied)
+        {
+            RestartPosition();
         }
     }
 
@@ -187,13 +204,12 @@ public class PlayerClient : MonoBehaviour
             {
                 string[] parts = msg.Substring(5).Split(';');
                 
-                gX = float.Parse(parts[1], CultureInfo.InvariantCulture);
-                gY = float.Parse(parts[2], CultureInfo.InvariantCulture);
+                gunEntity = parts[1];
 
-                Debug.Log($"{parts[0]}, {parts[1]}, {parts[2]}, {parts[3]}, {parts[4]}");
+                Debug.Log($"{parts[0]}, {parts[1]}, {parts[2]}, {parts[3]}");
 
                 oldGun = gunTypes[int.Parse(parts[3])];
-                newGunType = gunTypes[int.Parse(parts[4])];
+                newGunType = gunTypes[int.Parse(parts[2])];
             }
             
             if (msg.StartsWith("DEAD:"))
@@ -201,7 +217,18 @@ public class PlayerClient : MonoBehaviour
                 string[] parts = msg.Substring(5).Split(';');
                 
                 Debug.Log($"Player {parts[0]} died, restarting match");
-                //Adicionar gameManager para reiniciar a partida
+                
+                if (int.Parse(parts[0]) == 0)
+                {
+                    victoryText.text = "Player 2 venceu";
+                    localPlayerDied = true;
+                }
+                else if (int.Parse(parts[0]) == 1)
+                {
+                    victoryText.text = "Player 1 venceu";
+                    remotePlayerDied = true;
+                }
+
             }
 
             if (msg.StartsWith("BPOS:"))
@@ -246,20 +273,17 @@ public class PlayerClient : MonoBehaviour
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
     }
 
-    void ChangeRemoteGun(Vector3 position, int gunID, int newGunID) //Muda a arma do jogador na tela do outro
+    void ChangeRemoteGun(string position, int gunID, int newGunID) //Muda a arma do jogador na tela do outro
     {
-        string msg = "RGUN:" + position.x.ToString("F2", CultureInfo.InvariantCulture) + ";" +
-                     position.y.ToString("F2", CultureInfo.InvariantCulture) + ";" +
-                     gunID.ToString(CultureInfo.InvariantCulture) + ";" +
-                     newGunID.ToString(CultureInfo.InvariantCulture);
+        string msg = "RGUN:" + position + ";" + gunID.ToString(CultureInfo.InvariantCulture) + ";" + newGunID.ToString(CultureInfo.InvariantCulture);
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
     }
 
     void SendDeathMessage(string playerID)
     {
-        string msg = "DEAD:" + playerID;
+        string msg = "DEAD:" + myId;
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
-        //Adicionar GameManager para reiniciar a partida
+        
     }
 
     void SpawnBullet(float x, float y, float z, float dirX, float dirY)
@@ -290,8 +314,17 @@ public class PlayerClient : MonoBehaviour
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
     }
 
-    void RestartPosition()
+    IEnumerator RestartPosition()
     {
+        yield return new WaitForSeconds(1.5f);
+
+        remotePlayerDied = false;
+        localPlayerDied = false;
+
+        remotePlayer.GetComponent<SpriteRenderer>().enabled = true;
+
+        localPlayer.GetComponent<SpriteRenderer>().enabled = true;
+
         if (myId == 0)
         {
             localPlayer.transform.position = GameObject.Find("SpawnPoint1").transform.position;

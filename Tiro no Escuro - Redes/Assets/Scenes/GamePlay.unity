@@ -416,7 +416,7 @@ MonoBehaviour:
     rid: 2358056772712267859
   m_FalloffIntensity: 0.5
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
+  m_Intensity: 0.1
   m_LightVolumeIntensity: 0
   m_LightVolumeEnabled: 0
   m_ApplyToSortingLayers: 00000000
@@ -1455,6 +1455,7 @@ MonoBehaviour:
   isGameStarted: 0
   mapID: -1
   playerDead: 0
+  gunChanged: 0
 --- !u!4 &1805929395
 Transform:
   m_ObjectHideFlags: 0
@@ -1634,7 +1635,7 @@ Transform:
   m_GameObject: {fileID: 2009337068}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.3405495, y: -2.3617501, z: -22}
+  m_LocalPosition: {x: -3.204156, y: -2.3617501, z: -22}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -64,6 +64,15 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public void RefillHealthBar()
+    {
+        health = 4;
+        playerController.speed = 3f;
+        playerShooter.enabled = true;
+        sr.enabled = true;
+        TakeDamage();
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("EnemyBullet"))
