@@ -20,7 +20,6 @@ public class PlayerClient : MonoBehaviour
     [Header ("Informações Player Local")]
     public GameObject localPlayer;
     Rigidbody2D localRb;
-    public Transform spawnPoint;
 
     public GameObject localGun;
     public PlayerShooter pS;
@@ -103,18 +102,16 @@ public class PlayerClient : MonoBehaviour
 
         if (myId == 0)
         {
-            spawnPoint = GameObject.Find("SpawnPoint1").GetComponent<Transform>();
+            localPlayer.transform.position = GameObject.Find("SpawnPoint1").transform.position;
 
             isGameStarted = false;
         }
-        else if (myId == 1)
+        else if (isGameStarted && myId == 1)
         {
-            spawnPoint = GameObject.Find("SpawnPoint2").GetComponent<Transform>();
+            localPlayer.transform.position = GameObject.Find("SpawnPoint2").transform.position;
 
             isGameStarted = false;
         }
-
-        localPlayer.transform.position = spawnPoint.position;
     }
 
     // Update is called once per frame
@@ -137,7 +134,7 @@ public class PlayerClient : MonoBehaviour
 
         if (isGameStarted && myId == 0)
         {
-            localPlayer.transform.position = spawnPoint.position;
+            localPlayer.transform.position = GameObject.Find("SpawnPoint1").transform.position;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
@@ -145,7 +142,7 @@ public class PlayerClient : MonoBehaviour
         }
         else if (isGameStarted && myId == 1)
         {
-            localPlayer.transform.position = spawnPoint.position;
+            localPlayer.transform.position = GameObject.Find("SpawnPoint2").transform.position;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
@@ -336,9 +333,6 @@ public class PlayerClient : MonoBehaviour
     {
         yield return new WaitForSeconds(1.5f);
 
-        remotePlayerDied = false;
-        localPlayerDied = false;
-
         remotePlayer.GetComponent<SpriteRenderer>().enabled = true;
 
         localPlayer.GetComponent<SpriteRenderer>().enabled = true;
@@ -348,21 +342,22 @@ public class PlayerClient : MonoBehaviour
             if (winnerPlayerID == 0)
             {
                 victoryText.enabled = true;
-                victoryText.text = ("Player 2 venceu");
+                victoryText.text = ("Player 1 venceu");
             }
             else if (winnerPlayerID == 1)
             {
                 victoryText.enabled = true;
-                victoryText.text = ("Player 1 venceu");
+                victoryText.text = ("Player 2 venceu");
             }
 
             yield return new WaitForSeconds(1.5f);
-            localPlayer.transform.position = spawnPoint.position;
+            remotePlayerDied = false;
+            localPlayerDied = false;
         }
 
         if (myId == 0)
         {
-            localPlayer.transform.position = spawnPoint.position;
+            localPlayer.transform.position = GameObject.Find("SpawnPoint1").transform.position;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
@@ -370,9 +365,11 @@ public class PlayerClient : MonoBehaviour
         }
         else if (myId == 1)
         {
-            localPlayer.transform.position = spawnPoint.position;
+            localPlayer.transform.position = GameObject.Find("SpawnPoint2").transform.position;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
         }
+
+        victoryText.enabled = false;
     }
 }
