@@ -1432,7 +1432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerClient
   myId: -1
-  serverIP: 26.145.53.54
+  serverIP: 10.57.1.2
   localPlayer: {fileID: 4827704554707813708}
   localGun: {fileID: 1569171284}
   pS: {fileID: 4827704554707813709}
@@ -1456,6 +1456,9 @@ MonoBehaviour:
   mapID: -1
   playerDead: 0
   gunChanged: 0
+  victoryText: {fileID: 0}
+  remotePlayerDied: 0
+  localPlayerDied: 0
 --- !u!4 &1805929395
 Transform:
   m_ObjectHideFlags: 0
@@ -1635,7 +1638,7 @@ Transform:
   m_GameObject: {fileID: 2009337068}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.204156, y: -2.3617501, z: -22}
+  m_LocalPosition: {x: -4.3374643, y: -2.3617501, z: -22}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
