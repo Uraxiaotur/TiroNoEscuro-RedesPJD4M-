@@ -188,13 +188,15 @@ public class PlayerClient : MonoBehaviour
                 
                 gX = float.Parse(parts[1], CultureInfo.InvariantCulture);
                 gY = float.Parse(parts[2], CultureInfo.InvariantCulture);
-                
-                newGunType = gunTypes[int.Parse(parts[3])];
+
+                Debug.Log($"{parts[0]}, {parts[1]}, {parts[2]}, {parts[3]}");
+
+                remoteGun.GetComponent<GunTypes>().gunSprite = gunTypes[int.Parse(parts[3])].gunSprite;
             }
             
             if (msg.StartsWith("DEAD:"))
             {
-                string[] parts = msg.Substring(4).Split(';');
+                string[] parts = msg.Substring(5).Split(';');
                 
                 Debug.Log($"Player {parts[0]} died, restarting match");
                 //Adicionar gameManager para reiniciar a partida
@@ -246,7 +248,7 @@ public class PlayerClient : MonoBehaviour
     {
         string msg = "RGUN:" + position.x.ToString("F2", CultureInfo.InvariantCulture) + ";" +
                      position.y.ToString("F2", CultureInfo.InvariantCulture) + ";" +
-                     gunID.ToString("F2", CultureInfo.InvariantCulture);
+                     gunID.ToString(CultureInfo.InvariantCulture);
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
     }
 
