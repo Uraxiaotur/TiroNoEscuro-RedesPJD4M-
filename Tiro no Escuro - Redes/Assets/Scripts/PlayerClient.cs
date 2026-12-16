@@ -53,6 +53,13 @@ public class PlayerClient : MonoBehaviour
     public int mapID = -1;
     public bool playerDead = false;
 
+    //Se alguma arma do mapa mudou
+    public bool gunChanged = false;
+    private float gX;
+    private float gY;
+    private Sprite newGunSprite;
+    private GunTypes newGunType;
+
     void OnEnable()
     {
         GameOM.OnBulletFired += SendBulletMessage;
@@ -120,6 +127,19 @@ public class PlayerClient : MonoBehaviour
 
             isGameStarted = false;
         }
+
+        if (gunChanged)
+        {
+            foreach (GameObject arma in armas)
+            {
+                if (arma.transform.position == new Vector3(gX, gY, -1))
+                {
+                    arma.GetComponent<GunCollectable>().gunType = gunTypes[newGunType.gunID];
+                    remoteGun.GetComponent<SpriteRenderer>().sprite = gunTypes[newGunType.gunID].gunSprite;
+                }
+            }
+            gunChanged = false;
+        }
     }
 
     void ReceiveData()
@@ -166,18 +186,10 @@ public class PlayerClient : MonoBehaviour
             {
                 string[] parts = msg.Substring(4).Split(';');
                 
-                float x = float.Parse(parts[1], CultureInfo.InvariantCulture);
-                float y = float.Parse(parts[2], CultureInfo.InvariantCulture);
+                gX = float.Parse(parts[1], CultureInfo.InvariantCulture);
+                gY = float.Parse(parts[2], CultureInfo.InvariantCulture);
                 
-                foreach (GameObject arma in armas)
-                {
-                    if (arma.transform.position == new Vector3(x, y, -1))
-                    {
-                        arma.GetComponent<GunCollectable>().gunType = gunTypes[int.Parse(parts[3])];
-                    }
-                }
-                
-                remoteGun.GetComponent<SpriteRenderer>().sprite = armasSprites[int.Parse(parts[3])];
+                newGunType = gunTypes[int.Parse(parts[3])];
             }
             
             if (msg.StartsWith("DEAD:"))
