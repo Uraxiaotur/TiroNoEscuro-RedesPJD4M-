@@ -4932,7 +4932,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9206106084805092516}
   m_Layer: 0
-  m_Name: SpawnPoint
+  m_Name: SpawnPoint1
   m_TagString: Untagged
   m_Icon: {fileID: 4422084297763085224, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -20100,7 +20100,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1466277285770133075}
   m_Layer: 0
-  m_Name: SpawnPoint (1)
+  m_Name: SpawnPoint2
   m_TagString: Untagged
   m_Icon: {fileID: 4422084297763085224, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -20333,15 +20333,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4473258632626439219, guid: d3bf65f9ac088d744b1c94f2a4b12f41, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.3234296
+      value: -3.32
       objectReference: {fileID: 0}
     - target: {fileID: 4473258632626439219, guid: d3bf65f9ac088d744b1c94f2a4b12f41, type: 3}
       propertyPath: m_LocalPosition.y
       value: -3.4861698
-      objectReference: {fileID: 0}
-    - target: {fileID: 4473258632626439219, guid: d3bf65f9ac088d744b1c94f2a4b12f41, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 4473258632626439219, guid: d3bf65f9ac088d744b1c94f2a4b12f41, type: 3}
       propertyPath: m_LocalRotation.w
@@ -20429,18 +20425,6 @@ PrefabInstance:
       value: Metralhadora (1)
       objectReference: {fileID: 0}
     - target: {fileID: 2815496341955785056, guid: 8651a3d85ddc5f44eb5336427931f6c2, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -7.3470364
-      objectReference: {fileID: 0}
-    - target: {fileID: 2815496341955785056, guid: 8651a3d85ddc5f44eb5336427931f6c2, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2.3021765
-      objectReference: {fileID: 0}
-    - target: {fileID: 2815496341955785056, guid: 8651a3d85ddc5f44eb5336427931f6c2, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2815496341955785056, guid: 8651a3d85ddc5f44eb5336427931f6c2, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
@@ -20524,18 +20508,6 @@ PrefabInstance:
     - target: {fileID: 984652721557281816, guid: d3bf65f9ac088d744b1c94f2a4b12f41, type: 3}
       propertyPath: m_Name
       value: Espingarda
-      objectReference: {fileID: 0}
-    - target: {fileID: 4473258632626439219, guid: d3bf65f9ac088d744b1c94f2a4b12f41, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 5.3590903
-      objectReference: {fileID: 0}
-    - target: {fileID: 4473258632626439219, guid: d3bf65f9ac088d744b1c94f2a4b12f41, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.66258657
-      objectReference: {fileID: 0}
-    - target: {fileID: 4473258632626439219, guid: d3bf65f9ac088d744b1c94f2a4b12f41, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 4473258632626439219, guid: d3bf65f9ac088d744b1c94f2a4b12f41, type: 3}
       propertyPath: m_LocalRotation.w

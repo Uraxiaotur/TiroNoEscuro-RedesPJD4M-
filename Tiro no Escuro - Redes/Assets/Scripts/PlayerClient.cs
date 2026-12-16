@@ -132,7 +132,7 @@ public class PlayerClient : MonoBehaviour
         {
             foreach (GameObject arma in armas)
             {
-                if (arma.transform.position == new Vector3(gX, gY, -1))
+                if (arma.transform.position.x == gX && arma.transform.position.y == gY)
                 {
                     arma.GetComponent<GunCollectable>().gunType = gunTypes[oldGun.gunID];
                     arma.GetComponent<SpriteRenderer>().sprite = gunTypes[oldGun.gunID].gunSprite;
@@ -190,7 +190,7 @@ public class PlayerClient : MonoBehaviour
                 gX = float.Parse(parts[1], CultureInfo.InvariantCulture);
                 gY = float.Parse(parts[2], CultureInfo.InvariantCulture);
 
-                Debug.Log($"{parts[0]}, {parts[1]}, {parts[2]}, {parts[3]}");
+                Debug.Log($"{parts[0]}, {parts[1]}, {parts[2]}, {parts[3]}, {parts[4]}");
 
                 oldGun = gunTypes[int.Parse(parts[3])];
                 newGunType = gunTypes[int.Parse(parts[4])];

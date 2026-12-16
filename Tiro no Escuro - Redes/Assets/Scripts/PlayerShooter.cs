@@ -82,7 +82,6 @@ public class PlayerShooter : MonoBehaviour
                     bullet.transform.position = firePoints[gunSpread].position;
 
                     bullet.GetComponent<BulletPhysics>().SetDirection(firePoints[gunSpread].right);
-
                     bullet.SetActive(true);
                     nextFireTime = fireRate;
                     GameOM.SendBulletFired(bullet.transform.position, bullet.transform.rotation.z, firePoints[gunSpread].right);
@@ -130,7 +129,9 @@ public class PlayerShooter : MonoBehaviour
         {
             StartCoroutine(ChangeOldGun(coll.gameObject));
 
-            GameOM.CollectGun(coll.transform.position, currentGun.gunID, coll.GetComponent<GunTypes>().gunID);
+            GunCollectable gunType = coll.gameObject.GetComponent<GunCollectable>();
+
+            GameOM.CollectGun(coll.transform.position, currentGun.gunID, gunType.gunType.gunID);
             ChangeGunStats();
         }
     }
