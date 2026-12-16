@@ -184,7 +184,7 @@ public class PlayerClient : MonoBehaviour
             
             if (msg.StartsWith("RGUN:"))
             {
-                string[] parts = msg.Substring(4).Split(';');
+                string[] parts = msg.Substring(5).Split(';');
                 
                 gX = float.Parse(parts[1], CultureInfo.InvariantCulture);
                 gY = float.Parse(parts[2], CultureInfo.InvariantCulture);
