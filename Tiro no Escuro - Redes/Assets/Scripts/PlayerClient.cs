@@ -330,29 +330,21 @@ public class PlayerClient : MonoBehaviour
 
     IEnumerator RestartPosition()
     {
-        yield return new WaitForSeconds(1.5f);
+        remotePlayerDied = false;
+        localPlayerDied = false;
 
-        remotePlayer.GetComponent<SpriteRenderer>().enabled = true;
-
-        localPlayer.GetComponent<SpriteRenderer>().enabled = true;
-
-        if (remotePlayerDied || localPlayerDied)
+        if (winnerPlayerID == 0)
         {
-            if (winnerPlayerID == 0)
-            {
-                victoryText.enabled = true;
-                victoryText.text = ("Player 1 venceu");
-            }
-            else if (winnerPlayerID == 1)
-            {
-                victoryText.enabled = true;
-                victoryText.text = ("Player 2 venceu");
-            }
-
-            yield return new WaitForSeconds(1.5f);
-            remotePlayerDied = false;
-            localPlayerDied = false;
+            victoryText.enabled = true;
+            victoryText.text = ("Player 1 venceu");
         }
+        else if (winnerPlayerID == 1)
+        {
+            victoryText.enabled = true;
+            victoryText.text = ("Player 2 venceu");
+        }
+
+        yield return new WaitForSeconds(1.5f);
 
         if (myId == 0)
         {
@@ -368,6 +360,10 @@ public class PlayerClient : MonoBehaviour
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
         }
+
+        remotePlayer.GetComponent<SpriteRenderer>().enabled = true;
+
+        localPlayer.GetComponent<SpriteRenderer>().enabled = true;
 
         remotePlayerDied = false;
         localPlayerDied = false;
