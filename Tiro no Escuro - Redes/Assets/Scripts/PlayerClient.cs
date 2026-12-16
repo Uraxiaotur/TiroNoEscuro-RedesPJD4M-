@@ -103,13 +103,13 @@ public class PlayerClient : MonoBehaviour
 
         if (myId == 0)
         {
-            spawnPoint.position = GameObject.Find("SpawnPoint1").transform.position;
+            spawnPoint = GameObject.Find("SpawnPoint1").GetComponent<Transform>();
 
             isGameStarted = false;
         }
         else if (myId == 1)
         {
-            spawnPoint.position = GameObject.Find("SpawnPoint2").transform.position;
+            spawnPoint = GameObject.Find("SpawnPoint2").GetComponent<Transform>();
 
             isGameStarted = false;
         }
