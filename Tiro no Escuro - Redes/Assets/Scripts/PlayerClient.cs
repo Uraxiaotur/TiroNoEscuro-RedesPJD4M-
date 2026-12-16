@@ -103,18 +103,18 @@ public class PlayerClient : MonoBehaviour
 
         if (myId == 0)
         {
-            spawnPoint = GameObject.Find("SpawnPoint1").transform.position;
+            spawnPoint.position = GameObject.Find("SpawnPoint1").transform.position;
 
             isGameStarted = false;
         }
         else if (myId == 1)
         {
-            spawnPoint = GameObject.Find("SpawnPoint2").transform.position;
+            spawnPoint.position = GameObject.Find("SpawnPoint2").transform.position;
 
             isGameStarted = false;
         }
 
-        localPlayer.transform.position = spawnPoint;
+        localPlayer.transform.position = spawnPoint.position;
     }
 
     // Update is called once per frame
@@ -137,7 +137,7 @@ public class PlayerClient : MonoBehaviour
 
         if (isGameStarted && myId == 0)
         {
-            localPlayer.transform.position = spawnPoint;
+            localPlayer.transform.position = spawnPoint.position;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
@@ -145,7 +145,7 @@ public class PlayerClient : MonoBehaviour
         }
         else if (isGameStarted && myId == 1)
         {
-            localPlayer.transform.position = spawnPoint;
+            localPlayer.transform.position = spawnPoint.position;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
@@ -357,12 +357,12 @@ public class PlayerClient : MonoBehaviour
             }
 
             yield return new WaitForSeconds(1.5f);
-            localPlayer.transform.position = spawnPoint;
+            localPlayer.transform.position = spawnPoint.position;
         }
 
         if (myId == 0)
         {
-            localPlayer.transform.position = GameObject.Find("SpawnPoint1").transform.position;
+            localPlayer.transform.position = spawnPoint.position;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
@@ -370,7 +370,7 @@ public class PlayerClient : MonoBehaviour
         }
         else if (myId == 1)
         {
-            localPlayer.transform.position = GameObject.Find("SpawnPoint2").transform.position;
+            localPlayer.transform.position = spawnPoint.position;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
         }
