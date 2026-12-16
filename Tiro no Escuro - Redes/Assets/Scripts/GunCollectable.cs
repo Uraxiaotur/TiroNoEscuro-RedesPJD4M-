@@ -15,12 +15,12 @@ public class GunCollectable : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        gunSr.sprite = gunType.gunSprite;
+        if (gunType) gunSr.sprite = gunType.gunSprite;
     }
 
     public void GunPickedUp(GunTypes newGun)
     {
         gunType = newGun;
-        gunSr.sprite = newGun.gunSprite;
+        gunSr.sprite = gunType.gunSprite;
     }
 }

@@ -152,7 +152,7 @@ public class PlayerClient : MonoBehaviour
         if (gunChanged)
         {
             armas[gunEntity].GetComponent<GunCollectable>().gunType = oldGun;
-            remoteGunSr.sprite = armasSprites[newGunType.gunID];
+            remoteGunSr.sprite = gunSprites[newGunType.gunID];
             gunChanged = false;
         }
 
@@ -214,13 +214,18 @@ public class PlayerClient : MonoBehaviour
             {
                 gunChanged = true;
                 string[] parts = msg.Substring(5).Split(';');
-                
-                gunEntity = int.Parse(parts[1]);
 
-                Debug.Log($"{parts[0]}, {parts[1]}, {parts[2]}, {parts[3]}");
+                int id = int.Parse(parts[0]);
 
-                oldGun = gunTypes[int.Parse(parts[3])];
-                newGunType = gunTypes[int.Parse(parts[2])];
+                if (id != myId)
+                {
+                    gunEntity = int.Parse(parts[1]);
+
+                    Debug.Log($"{parts[0]}, {parts[1]}, {parts[2]}, {parts[3]}");
+
+                    oldGun = gunTypes[int.Parse(parts[3])];
+                    newGunType = gunTypes[int.Parse(parts[2])];
+                }
             }
             
             if (msg.StartsWith("DEAD:"))
