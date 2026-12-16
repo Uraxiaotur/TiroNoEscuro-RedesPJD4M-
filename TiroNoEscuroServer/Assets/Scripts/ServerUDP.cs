@@ -107,7 +107,7 @@ public class UdpServer : MonoBehaviour
                 string y = parts[1];
                 string gunID = parts[2];
                 
-                string broadcast = $"BPOS: {id}; {x}; {y}; {gunID}";
+                string broadcast = $"RGUN: {id}; {x}; {y}; {gunID}";
                 byte[] bdata = Encoding.UTF8.GetBytes(broadcast);
                 
                 foreach (var kvp in clientIds)

@@ -166,18 +166,18 @@ public class PlayerClient : MonoBehaviour
             {
                 string[] parts = msg.Substring(4).Split(';');
                 
-                float x = float.Parse(parts[0], CultureInfo.InvariantCulture);
-                float y = float.Parse(parts[1], CultureInfo.InvariantCulture);
+                float x = float.Parse(parts[1], CultureInfo.InvariantCulture);
+                float y = float.Parse(parts[2], CultureInfo.InvariantCulture);
                 
                 foreach (GameObject arma in armas)
                 {
                     if (arma.transform.position == new Vector3(x, y, -1))
                     {
-                        arma.GetComponent<GunCollectable>().gunType = gunTypes[int.Parse(parts[2])];
+                        arma.GetComponent<GunCollectable>().gunType = gunTypes[int.Parse(parts[3])];
                     }
                 }
                 
-                remoteGun.GetComponent<SpriteRenderer>().sprite = armasSprites[int.Parse(parts[2])];
+                remoteGun.GetComponent<SpriteRenderer>().sprite = armasSprites[int.Parse(parts[3])];
             }
             
             if (msg.StartsWith("DEAD:"))
