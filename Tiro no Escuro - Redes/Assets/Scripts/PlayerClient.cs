@@ -345,7 +345,7 @@ public class PlayerClient : MonoBehaviour
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
-            localPlayer.GetComponent<PlayerHealth>().RefillHealthBar();
+            GameOM.PlayerDeath("0");
         }
         else if (myId == 1)
         {
