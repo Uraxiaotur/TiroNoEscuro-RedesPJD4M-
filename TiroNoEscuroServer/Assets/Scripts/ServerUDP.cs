@@ -102,11 +102,9 @@ public class UdpServer : MonoBehaviour
             if (msg.StartsWith("RGUN:"))
             {
                 string[] parts = msg.Substring(5).Split(';');
-                
-                //string x = parts[0];
-                string gunEntity = parts[1];
-                string gunID = parts[2];
-                string newGunID = parts[3];
+                string gunEntity = parts[0];
+                string gunID = parts[1];
+                string newGunID = parts[2];
                 
                 string broadcast = $"RGUN: {id}; {gunEntity}; {gunID}; {newGunID}";
                 byte[] bdata = Encoding.UTF8.GetBytes(broadcast);

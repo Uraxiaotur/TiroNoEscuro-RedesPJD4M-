@@ -19,6 +19,13 @@ public class PlayerHealth : MonoBehaviour
     private void OnEnable()
     {
         GameOM.OnDeath += PlayerDeath;
+        GameOM.OnDeath += RefillHealthBar;
+    }
+
+    private void OnDisable()
+    {
+        GameOM.OnDeath -= PlayerDeath;
+        GameOM.OnDeath -= RefillHealthBar;
     }
 
     void Start()
@@ -64,7 +71,7 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    public void RefillHealthBar()
+    public void RefillHealthBar(string playerId)
     {
         health = 4;
         playerController.speed = 3f;

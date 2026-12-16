@@ -97,6 +97,19 @@ public class PlayerClient : MonoBehaviour
         armas = GameObject.FindGameObjectsWithTag("Arma");
         localRb = localPlayer.GetComponent<Rigidbody2D>();
         localRb.bodyType = RigidbodyType2D.Static;
+
+        if (myId == 0)
+        {
+            localPlayer.transform.position = GameObject.Find("SpawnPoint1").transform.position;
+
+            isGameStarted = false;
+        }
+        else if (isGameStarted && myId == 1)
+        {
+            localPlayer.transform.position = GameObject.Find("SpawnPoint2").transform.position;
+
+            isGameStarted = false;
+        }
     }
 
     // Update is called once per frame
@@ -202,6 +215,7 @@ public class PlayerClient : MonoBehaviour
             
             if (msg.StartsWith("RGUN:"))
             {
+                gunChanged = true;
                 string[] parts = msg.Substring(5).Split(';');
                 
                 gunEntity = parts[1];
@@ -330,6 +344,8 @@ public class PlayerClient : MonoBehaviour
             localPlayer.transform.position = GameObject.Find("SpawnPoint1").transform.position;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
+
+            localPlayer.GetComponent<PlayerHealth>().RefillHealthBar();
         }
         else if (myId == 1)
         {
