@@ -167,7 +167,7 @@ public class PlayerClient : MonoBehaviour
         {
             StartCoroutine(RestartPosition());
         }
-        else if (localPlayerDied && ictoryText.enabled == false)
+        else if (localPlayerDied && victoryText.enabled == false)
         {
             StartCoroutine(RestartPosition());
         }
