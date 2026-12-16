@@ -163,11 +163,11 @@ public class PlayerClient : MonoBehaviour
             gunChanged = false;
         }
 
-        if (remotePlayerDied && victoryText.enabled == false)
+        if (remotePlayerDied)
         {
             StartCoroutine(RestartPosition());
         }
-        else if (localPlayerDied && victoryText.enabled == false)
+        else if (localPlayerDied)
         {
             StartCoroutine(RestartPosition());
         }
