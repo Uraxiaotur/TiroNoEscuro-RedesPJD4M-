@@ -163,12 +163,11 @@ public class PlayerClient : MonoBehaviour
             gunChanged = false;
         }
 
-        if (remotePlayerDied)
+        if (remotePlayerDied && victoryText.enabled == false)
         {
             StartCoroutine(RestartPosition());
         }
-
-        if (localPlayerDied)
+        else if (localPlayerDied && ictoryText.enabled == false)
         {
             StartCoroutine(RestartPosition());
         }
@@ -369,6 +368,9 @@ public class PlayerClient : MonoBehaviour
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
         }
+
+        remotePlayerDied = false;
+        localPlayerDied = false;
 
         victoryText.enabled = false;
     }
