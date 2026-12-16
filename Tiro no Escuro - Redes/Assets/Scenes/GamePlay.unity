@@ -211,6 +211,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &64673240
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 64673241}
+  m_Layer: 0
+  m_Name: FP
+  m_TagString: Untagged
+  m_Icon: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &64673241
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 64673240}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1, y: 0, z: -1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1543395917}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &97142762
 GameObject:
   m_ObjectHideFlags: 0
@@ -754,7 +785,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: -0.16142294}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
+    pivot: {x: 0.5, y: 0.4}
     oldSize: {x: 1, y: 1}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
@@ -1148,6 +1179,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 49952902}
+  - {fileID: 64673241}
   m_Father: {fileID: 763123451}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1569171284 stripped
@@ -1410,6 +1442,7 @@ MonoBehaviour:
   - {fileID: -2014989394891231013, guid: a5095184977221a41b1a11ba64dc3f06, type: 3}
   - {fileID: -5617291594188714368, guid: a5095184977221a41b1a11ba64dc3f06, type: 3}
   - {fileID: -7634099728994175312, guid: a5095184977221a41b1a11ba64dc3f06, type: 3}
+  remoteFirePoint: {fileID: 64673241}
   armasSprites:
   - {fileID: -2014989394891231013, guid: a5095184977221a41b1a11ba64dc3f06, type: 3}
   - {fileID: -5617291594188714368, guid: a5095184977221a41b1a11ba64dc3f06, type: 3}
@@ -1601,7 +1634,7 @@ Transform:
   m_GameObject: {fileID: 2009337068}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.332182, y: -2.3617501, z: -22}
+  m_LocalPosition: {x: -4.3405495, y: -2.3617501, z: -22}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

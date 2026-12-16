@@ -26,6 +26,7 @@ public class PlayerClient : MonoBehaviour
     public GameObject remotePlayer;
     public GameObject remoteGun;
     public Sprite[] gunSprites;
+    public Transform remoteFirePoint;
 
     [Header("Armas pelo mapa")] 
     public Sprite[] armasSprites;
@@ -88,8 +89,6 @@ public class PlayerClient : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log(localGun.transform.rotation.eulerAngles.z);
-
         //Posição do player remoto e da rotação da arma dele
         string msg = "POS:" + localPlayer.transform.position.x.ToString("F2", CultureInfo.InvariantCulture) 
                      + ";" + localPlayer.transform.position.y.ToString("F2", CultureInfo.InvariantCulture) + ";" 
@@ -249,8 +248,17 @@ public class PlayerClient : MonoBehaviour
     void SpawnBullet(float x, float y, float z, float dirX, float dirY)
     {
         GameObject bullet = ObjectPoolManager.Instance.enemyBullet.Get();
-        
-        bullet.transform.position = new Vector3(x, y, -2);
+
+        if (rZ > 90 || rZ < -90)
+        {
+            bullet.transform.position = new Vector3(remoteFirePoint.position.x, remoteFirePoint.position.y - 0.2f, -2);
+        }
+        else
+        {
+            bullet.transform.position = new Vector3(remoteFirePoint.position.x, remoteFirePoint.position.y, -2);
+        }
+
+            
         bullet.transform.rotation = Quaternion.Euler(0, 0, z);
                     
         BulletPhysics bulletPhysics = bullet.GetComponent<BulletPhysics>();
