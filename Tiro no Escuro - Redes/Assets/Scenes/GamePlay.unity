@@ -1511,7 +1511,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerClient
   myId: -1
-  serverIP: 10.57.1.74
+  serverIP: 26.145.53.54
   localPlayer: {fileID: 4827704554707813708}
   localGun: {fileID: 1569171284}
   pS: {fileID: 4827704554707813709}
@@ -1525,8 +1525,8 @@ MonoBehaviour:
   remoteFirePoint: {fileID: 64673241}
   armasSprites:
   - {fileID: -2014989394891231013, guid: a5095184977221a41b1a11ba64dc3f06, type: 3}
-  - {fileID: -7634099728994175312, guid: a5095184977221a41b1a11ba64dc3f06, type: 3}
   - {fileID: -5617291594188714368, guid: a5095184977221a41b1a11ba64dc3f06, type: 3}
+  - {fileID: -7634099728994175312, guid: a5095184977221a41b1a11ba64dc3f06, type: 3}
   armas: []
   gunTypes:
   - {fileID: 11400000, guid: 97cb2bbea91330840b34ea436fde4295, type: 2}
@@ -1719,7 +1719,7 @@ Transform:
   m_GameObject: {fileID: 2009337068}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.33156, y: -2.3617501, z: -22}
+  m_LocalPosition: {x: -4.3405495, y: -2.3617501, z: -22}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
