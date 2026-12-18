@@ -294,9 +294,8 @@ public class PlayerClient : MonoBehaviour
         string msg = "BPOS:" + myId + ";" + position.x.ToString("F4", CultureInfo.InvariantCulture) + ";" + position.y.ToString("F4", CultureInfo.InvariantCulture) +
             ";" + rotation.ToString("F4", CultureInfo.InvariantCulture)
             + ";" + direction.x.ToString("F4", CultureInfo.InvariantCulture) + ";" + direction.y.ToString("F4", CultureInfo.InvariantCulture);
-
-        StartCoroutine(WaitForNewBulletPosition());
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
+        StartCoroutine(WaitForNewBulletPosition());
     }
 
     void ChangeRemoteGun(int position, int gunID, int newGunID) //Muda a arma do jogador na tela do outro
@@ -318,6 +317,10 @@ public class PlayerClient : MonoBehaviour
         GameObject bullet = ObjectPoolManager.Instance.enemyBullet.Get();
 
         if (rZ > 90 || rZ < -90)
+        {
+            bullet.transform.position = new Vector3(remoteFirePoint.position.x, remoteFirePoint.position.y - 0.2f, -2);
+        }
+        else if (rZ > 0 && rZ < 90)
         {
             bullet.transform.position = new Vector3(remoteFirePoint.position.x, remoteFirePoint.position.y - 0.2f, -2);
         }
@@ -365,13 +368,15 @@ public class PlayerClient : MonoBehaviour
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
-            GameOM.PlayerDeath("0");
+            GameOM.PlayerDeath("2");
         }
         else if (myId == 1)
         {
             localPlayer.transform.position = GameObject.Find("SpawnPoint2").transform.position;
             localRb.bodyType = RigidbodyType2D.Dynamic;
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
+
+            GameOM.PlayerDeath("2");
         }
 
         remotePlayer.GetComponent<SpriteRenderer>().enabled = true;
@@ -382,10 +387,11 @@ public class PlayerClient : MonoBehaviour
         localPlayerDied = false;
 
         victoryText.enabled = false;
+        StopCoroutine(RestartPosition());
     }
 
     IEnumerator WaitForNewBulletPosition()
     {
-        yield return new WaitForSeconds(0.05f);
+        yield return new WaitForSeconds(0.06f);
     }
 }
