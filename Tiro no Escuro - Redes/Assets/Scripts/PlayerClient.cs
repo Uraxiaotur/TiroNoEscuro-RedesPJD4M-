@@ -174,6 +174,11 @@ public class PlayerClient : MonoBehaviour
             StartCoroutine(RestartPosition());
             winnerPlayerID = -1;
         }
+
+        if (isGameStarted)
+        {
+            StopAllCoroutines();
+        }
     }
 
     void ReceiveData()
@@ -359,14 +364,15 @@ public class PlayerClient : MonoBehaviour
         {
             victoryText.enabled = true;
             victoryText.text = ("Player 1 venceu");
+            winnerPlayerID = -1;
         }
         else if (winnerPlayerID == 1)
         {
             victoryText.enabled = true;
             victoryText.text = ("Player 2 venceu");
+            winnerPlayerID = -1;
         }
 
-        winnerPlayerID = -1;
         yield return new WaitForSeconds(1.5f);
 
         if (myId == 0)
