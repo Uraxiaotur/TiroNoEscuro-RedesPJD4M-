@@ -16,6 +16,7 @@ public class PlayerShooter : MonoBehaviour
     private bool collectingGun;
     private Vector3 mousePos;
     public GameObject[] client;
+    private bool changingGun;
 
     void Start()
     {
@@ -131,12 +132,14 @@ public class PlayerShooter : MonoBehaviour
         yield return new WaitForSeconds(0.1f);
 
         groundGun.GetComponent<GunCollectable>().GunPickedUp(oldGun);
+        changingGun = false;
     }
 
     private void OnTriggerStay2D(Collider2D coll)
     {
-        if (coll.CompareTag("Arma") && collectingGun)
+        if (coll.CompareTag("Arma") && collectingGun && !changingGun)
         {
+            changingGun = true;
             StartCoroutine(ChangeOldGun(coll.gameObject));
 
             GunCollectable gunType = coll.gameObject.GetComponent<GunCollectable>();
@@ -147,7 +150,6 @@ public class PlayerShooter : MonoBehaviour
                 if (arma.name == coll.name)
                 {
                     newGunArrayPosition = i;
-
                 }
             }
 

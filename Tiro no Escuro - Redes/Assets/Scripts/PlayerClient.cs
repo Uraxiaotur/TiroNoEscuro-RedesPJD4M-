@@ -35,6 +35,7 @@ public class PlayerClient : MonoBehaviour
     public Sprite[] armasSprites;
     public GameObject[] armas;
     public GunTypes[] gunTypes;
+    private GunTypes[] armasStartType;
     
     //Estatisticas remotePlayer
     private float rX;
@@ -55,10 +56,10 @@ public class PlayerClient : MonoBehaviour
     public bool isGameStarted = false;
     public int mapID = -1;
     public bool playerDead = false;
-    public int winnerPlayerID;
+    public int winnerPlayerID = -1;
 
     //Se alguma arma do mapa mudou
-    public bool gunChanged = false;
+    public int gunChanged = 0;
     private int gunEntity;
     private GunTypes oldGun;
     private GunTypes newGunType;
@@ -112,6 +113,11 @@ public class PlayerClient : MonoBehaviour
 
             isGameStarted = false;
         }
+
+        for (int i = 0; i < armas.Length; i++)
+        {
+            armasStartType[i] = armas[i].GetComponent<GunCollectable>().gunType;
+        }
     }
 
     // Update is called once per frame
@@ -126,10 +132,10 @@ public class PlayerClient : MonoBehaviour
         remotePlayer.transform.position = Vector3.Lerp(remotePlayer.transform.position, new Vector3(rX, rY, -2), Time.deltaTime * 10f);
         remoteGun.transform.rotation = Quaternion.Euler(0, 0, rZ);
 
-        if (fired == 1)
+        if (fired > 0)
         {
             GameOM.SpawnBullet(bX, bY, bZ, bDirX, bDirY);
-            fired = 0;
+            fired -= 1;
         }
 
         if (isGameStarted && myId == 0)
@@ -149,11 +155,11 @@ public class PlayerClient : MonoBehaviour
             isGameStarted = false;
         }
 
-        if (gunChanged)
+        if (gunChanged == 1)
         {
             armas[gunEntity].GetComponent<GunCollectable>().gunType = oldGun;
             remoteGunSr.sprite = gunTypes[newGunType.gunID].gunSprite;
-            gunChanged = false;
+            gunChanged = 0;
         }
 
         if (remotePlayerDied)
@@ -161,12 +167,14 @@ public class PlayerClient : MonoBehaviour
             remotePlayerDied = false;
             localPlayerDied = false;
             StartCoroutine(RestartPosition());
+            winnerPlayerID = -1;
         }
         else if (localPlayerDied)
         {
             remotePlayerDied = false;
             localPlayerDied = false;
             StartCoroutine(RestartPosition());
+            winnerPlayerID = -1;
         }
     }
 
@@ -218,13 +226,13 @@ public class PlayerClient : MonoBehaviour
 
                 if (id != myId)
                 {
-                    gunChanged = true;
                     gunEntity = int.Parse(parts[1]);
 
                     Debug.Log($"{parts[0]}, {parts[1]}, {parts[2]}, {parts[3]}");
 
-                    oldGun = gunTypes[int.Parse(parts[3])];
-                    newGunType = gunTypes[int.Parse(parts[2])];
+                    oldGun = gunTypes[int.Parse(parts[2])];
+                    newGunType = gunTypes[int.Parse(parts[3])];
+                    gunChanged = 1;
                 }
             }
             
@@ -268,7 +276,7 @@ public class PlayerClient : MonoBehaviour
                     bDirX = dirX;
                     bDirY = dirY;
 
-                    fired = 1;
+                    fired += 1;
                 }
             }
 
@@ -286,6 +294,8 @@ public class PlayerClient : MonoBehaviour
         string msg = "BPOS:" + myId + ";" + position.x.ToString("F4", CultureInfo.InvariantCulture) + ";" + position.y.ToString("F4", CultureInfo.InvariantCulture) +
             ";" + rotation.ToString("F4", CultureInfo.InvariantCulture)
             + ";" + direction.x.ToString("F4", CultureInfo.InvariantCulture) + ";" + direction.y.ToString("F4", CultureInfo.InvariantCulture);
+
+        StartCoroutine(WaitForNewBulletPosition());
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
     }
 
@@ -372,5 +382,10 @@ public class PlayerClient : MonoBehaviour
         localPlayerDied = false;
 
         victoryText.enabled = false;
+    }
+
+    IEnumerator WaitForNewBulletPosition()
+    {
+        yield return new WaitForSeconds(0.05f);
     }
 }

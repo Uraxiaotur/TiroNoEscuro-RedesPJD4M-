@@ -66,8 +66,6 @@ public class PlayerHealth : MonoBehaviour
             sr.enabled = true;
             playerController.speed = 3f;
             playerShooter.enabled = true;
-
-            GameOM.StartGame();
         }
     }
 
