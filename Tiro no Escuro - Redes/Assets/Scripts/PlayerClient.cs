@@ -394,8 +394,6 @@ public class PlayerClient : MonoBehaviour
 
         remotePlayerDied = false;
         localPlayerDied = false;
-        winnerPlayerID = -1;
-
         victoryText.enabled = false;
     }
 

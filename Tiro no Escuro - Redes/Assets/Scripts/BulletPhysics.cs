@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class BulletPhysics : MonoBehaviour
 {
-
     public float speed = 10f;
     public Vector3 direction;
     public float lifetime;
@@ -41,6 +40,7 @@ public class BulletPhysics : MonoBehaviour
     {
         if (collision.CompareTag("Enemy"))
         {
+            collision.GetComponent<Animator>().Play("Hurt");
             sr.enabled = false;
             hitEffect.Play();
             coll.enabled = false; 

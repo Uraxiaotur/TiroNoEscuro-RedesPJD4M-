@@ -103,7 +103,7 @@ public class UdpServer : MonoBehaviour
             {
                 string[] parts = msg.Substring(5).Split(';');
 
-                string boardcast = $"DEAD: {id}";
+                string boardcast = $"DEAD: {parts[0]}";
                 byte[] bdata = Encoding.UTF8.GetBytes(boardcast);
 
                 foreach (var kvp in clientIds)
