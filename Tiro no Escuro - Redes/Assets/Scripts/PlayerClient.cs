@@ -162,14 +162,14 @@ public class PlayerClient : MonoBehaviour
             gunChanged = 0;
         }
 
-        if (remotePlayerDied)
+        if (remotePlayerDied && winnerPlayerID != -1)
         {
             remotePlayerDied = false;
             localPlayerDied = false;
             StartCoroutine(RestartPosition());
             winnerPlayerID = -1;
         }
-        else if (localPlayerDied)
+        else if (localPlayerDied && winnerPlayerID != -1)
         {
             remotePlayerDied = false;
             localPlayerDied = false;
@@ -253,6 +253,8 @@ public class PlayerClient : MonoBehaviour
                     remotePlayerDied = true;
                 }
 
+                localPlayerDied = false;
+                remotePlayerDied = false;
             }
 
             if (msg.StartsWith("BPOS:"))
