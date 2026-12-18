@@ -252,9 +252,6 @@ public class PlayerClient : MonoBehaviour
                     winnerPlayerID = 0;
                     remotePlayerDied = true;
                 }
-
-                localPlayerDied = false;
-                remotePlayerDied = false;
             }
 
             if (msg.StartsWith("BPOS:"))
