@@ -40,7 +40,7 @@ public class BulletPhysics : MonoBehaviour
     {
         if (collision.CompareTag("Enemy"))
         {
-            collision.GetComponent<Animator>().Play("Hurt");
+            collision.GetComponent<Animator>().SetTrigger("hurt");
             sr.enabled = false;
             hitEffect.Play();
             coll.enabled = false; 

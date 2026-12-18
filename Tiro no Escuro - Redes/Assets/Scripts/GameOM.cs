@@ -44,4 +44,10 @@ public class GameOM
     {
         OnBulletSpawned?.Invoke(x, y, z, dirX, dirY);
     }
+
+    public static event Action<int> OnHealthUpdated;
+    public static void UpdateHealth(int health)
+    { 
+        OnHealthUpdated?.Invoke(health); 
+    }
 }

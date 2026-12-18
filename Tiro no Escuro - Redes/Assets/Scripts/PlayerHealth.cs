@@ -74,7 +74,7 @@ public class PlayerHealth : MonoBehaviour
         playerController.speed = 3f;
         playerShooter.enabled = true;
         sr.enabled = true;
-        TakeDamage();
+        GameOM.UpdateHealth(health);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
