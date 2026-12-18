@@ -309,7 +309,8 @@ public class PlayerClient : MonoBehaviour
     {
         string msg = "DEAD:" + myId;
         client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
-        
+        localPlayerDied = false;
+        remotePlayerDied = false;
     }
 
     void SpawnBullet(float x, float y, float z, float dirX, float dirY)
