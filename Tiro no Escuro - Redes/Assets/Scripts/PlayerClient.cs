@@ -105,7 +105,7 @@ public class PlayerClient : MonoBehaviour
 
             isGameStarted = false;
         }
-        else if (isGameStarted && myId == 1)
+        else if (myId == 1)
         {
             localPlayer.transform.position = GameObject.Find("SpawnPoint2").transform.position;
 
@@ -304,10 +304,18 @@ public class PlayerClient : MonoBehaviour
 
     void SendDeathMessage(string playerID)
     {
-        string msg = "DEAD:" + myId;
-        client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
-        localPlayerDied = false;
-        remotePlayerDied = false;
+        if (winnerPlayerID == -1)
+        {
+            string msg = "DEAD:" + myId;
+            client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
+            localPlayerDied = false;
+            remotePlayerDied = false;
+        }
+        else
+        {
+            return;
+        }
+        
     }
 
     void SpawnBullet(float x, float y, float z, float dirX, float dirY)
