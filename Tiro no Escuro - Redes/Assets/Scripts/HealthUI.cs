@@ -11,6 +11,12 @@ public class HealthUI : MonoBehaviour
         GameOM.OnDeath += RestartHealth;
     }
 
+    private void OnDisable()
+    {
+        GameOM.OnDamaged -= ChangeHealth;
+        GameOM.OnDeath -= RestartHealth;
+    }
+
     void ChangeHealth(int health)
     {
         for (int i = 0; i < healthIcons.Length; i++)

@@ -75,7 +75,6 @@ public class PlayerClient : MonoBehaviour
         GameOM.OnGunCollected += ChangeRemoteGun;
         GameOM.OnDeath += SendDeathMessage;
         GameOM.OnBulletSpawned += SpawnBullet;
-        GameOM.OnDeath += SendDeathMessage;
     }
 
     void OnDisable()
@@ -84,7 +83,6 @@ public class PlayerClient : MonoBehaviour
         GameOM.OnGunCollected -= ChangeRemoteGun;
         GameOM.OnDeath -= SendDeathMessage;
         GameOM.OnBulletSpawned -= SpawnBullet;
-        GameOM.OnDeath -= SendDeathMessage;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
