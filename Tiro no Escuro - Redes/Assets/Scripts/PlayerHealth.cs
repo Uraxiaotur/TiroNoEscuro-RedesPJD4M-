@@ -47,7 +47,7 @@ public class PlayerHealth : MonoBehaviour
             invincibilityTimer = invincibilityTime;
             GameOM.TakeDamage(health);
         }
-        if (health == 0)
+        else if (health <= 0)
         {
             playerController.speed = 0f;
             playerShooter.enabled = false;

@@ -177,6 +177,9 @@ public class PlayerClient : MonoBehaviour
 
         if (isGameStarted)
         {
+            localPlayerDied = false;
+            remotePlayerDied = false;
+            winnerPlayerID = -1;
             StopAllCoroutines();
         }
     }
@@ -311,7 +314,7 @@ public class PlayerClient : MonoBehaviour
     {
         if (winnerPlayerID == -1)
         {
-            string msg = "DEAD:" + myId;
+            string msg = "DEAD:" + playerID;
             client.Send(Encoding.UTF8.GetBytes(msg), msg.Length);
             localPlayerDied = false;
             remotePlayerDied = false;
