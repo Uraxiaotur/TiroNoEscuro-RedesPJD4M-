@@ -1535,7 +1535,7 @@ MonoBehaviour:
   isGameStarted: 0
   mapID: -1
   playerDead: 0
-  winnerPlayerID: 0
+  winnerPlayerID: -1
   gunChanged: 0
   victoryText: {fileID: 947084882}
   remotePlayerDied: 0

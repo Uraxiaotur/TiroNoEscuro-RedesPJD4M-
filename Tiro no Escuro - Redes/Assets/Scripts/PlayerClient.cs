@@ -240,12 +240,12 @@ public class PlayerClient : MonoBehaviour
                 
                 Debug.Log($"Player {parts[0]} died, restarting match");
                 
-                if (int.Parse(parts[0]) == 0)
+                if (int.Parse(parts[0]) == 0 && winnerPlayerID == -1)
                 {
                     winnerPlayerID = 1;
                     localPlayerDied = true;
                 }
-                else if (int.Parse(parts[0]) == 1)
+                else if (int.Parse(parts[0]) == 1 && winnerPlayerID == -1)
                 {
                     winnerPlayerID = 0;
                     remotePlayerDied = true;
