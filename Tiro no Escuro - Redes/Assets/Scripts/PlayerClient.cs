@@ -35,7 +35,7 @@ public class PlayerClient : MonoBehaviour
     public Sprite[] armasSprites;
     public GameObject[] armas;
     public GunTypes[] gunTypes;
-    private GunTypes[] armasStartType;
+    private GameObject[] armasStartType;
     
     //Estatisticas remotePlayer
     private float rX;
@@ -112,10 +112,7 @@ public class PlayerClient : MonoBehaviour
             isGameStarted = false;
         }
 
-        for (int i = 0; i < armas.Length; i++)
-        {
-            armasStartType[i] = armas[i].GetComponent<GunCollectable>().gunType;
-        }
+        armasStartType = armas;
     }
 
     // Update is called once per frame
@@ -360,6 +357,13 @@ public class PlayerClient : MonoBehaviour
 
     IEnumerator RestartPosition()
     {
+        for (int i = 0; i < armas.Length; i++)
+        {
+            armas[i].GetComponent<GunCollectable>().gunType = armasStartType[i].GetComponent<GunCollectable>().gunType;
+        }
+
+        localPlayer.GetComponent<PlayerShooter>().currentGun = gunTypes[0];
+
         remotePlayerDied = false;
         localPlayerDied = false;
 
@@ -404,6 +408,7 @@ public class PlayerClient : MonoBehaviour
         remotePlayerDied = false;
         localPlayerDied = false;
         victoryText.enabled = false;
+
     }
 
     IEnumerator WaitForNewBulletPosition()
