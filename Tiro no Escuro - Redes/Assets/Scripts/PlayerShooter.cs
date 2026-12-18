@@ -113,7 +113,7 @@ public class PlayerShooter : MonoBehaviour
         bullet.GetComponent<BulletPhysics>().SetDirection(firePoints[gunSpread].right);
         bullet.SetActive(true);
 
-        yield return new WaitForSecondsRealtime(0.1f);
+        yield return new WaitForSecondsRealtime(0.2f);
         GameOM.SendBulletFired(bullet.transform.position, bullet.transform.rotation.z, firePoints[gunSpread].right);
     }
     private void ChangeGunStats()

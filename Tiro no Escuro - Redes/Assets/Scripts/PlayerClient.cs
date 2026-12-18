@@ -358,6 +358,7 @@ public class PlayerClient : MonoBehaviour
             victoryText.text = ("Player 2 venceu");
         }
 
+        winnerPlayerID = -1;
         yield return new WaitForSeconds(1.5f);
 
         if (myId == 0)
@@ -367,6 +368,7 @@ public class PlayerClient : MonoBehaviour
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
             GameOM.PlayerDeath("2");
+            winnerPlayerID = -1;
         }
         else if (myId == 1)
         {
@@ -375,6 +377,7 @@ public class PlayerClient : MonoBehaviour
             localRb.constraints = RigidbodyConstraints2D.FreezeRotation;
 
             GameOM.PlayerDeath("2");
+            winnerPlayerID = -1;
         }
 
         remotePlayer.GetComponent<SpriteRenderer>().enabled = true;
@@ -383,9 +386,9 @@ public class PlayerClient : MonoBehaviour
 
         remotePlayerDied = false;
         localPlayerDied = false;
+        winnerPlayerID = -1;
 
         victoryText.enabled = false;
-        StopCoroutine(RestartPosition());
     }
 
     IEnumerator WaitForNewBulletPosition()
